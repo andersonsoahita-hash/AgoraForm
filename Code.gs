@@ -110,7 +110,7 @@ function page_() {
     if (fin) termines++;
     var et = Number(col(r, 'etape')) || (fin ? META.Q.length : 0);
     for (var q1 = 0; q1 < Math.min(et, META.Q.length); q1++) atteint[q1]++;
-    var nom = String(col(r, 'nom') || '').trim(), wa = String(col(r, 'whatsapp') || '').trim(), em = String(col(r, 'email') || '').trim();
+    var nom = (String(col(r, 'prenom') || '') + ' ' + String(col(r, 'nom') || '')).trim(), wa = String(col(r, 'whatsapp') || '').trim(), em = String(col(r, 'email') || '').trim();
     if (wa) avecWa++;
     if (em) avecMail++;
     var v = String(col(r, 'ville') || '').trim();

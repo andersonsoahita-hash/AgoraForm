@@ -207,7 +207,7 @@ var CH = [
  ["La suite","Presque fini"]
 ];
 var Q = [
-  {ch:0,id:"ident",t:"Faisons connaissance",s:"Pour pouvoir vous recontacter. Seul le nom est obligatoire.",type:"ident"},
+  {ch:0,id:"ident",t:"Faisons connaissance",s:"Pour pouvoir vous recontacter. Prénom, nom et e-mail sont obligatoires.",type:"ident"},
  {ch:0,id:"consent",t:"Avant de commencer",s:"Vos réponses restent confidentielles.",type:"consent"},
  {ch:0,id:"genre",t:"Vous êtes…",type:"one",o:["Une femme","Un homme","Je préfère ne pas préciser"]},
  {ch:0,id:"age",t:"Quelle est votre tranche d'âge ?",type:"one",o:["Moins de 18 ans","18-24 ans","25-34 ans","35-44 ans","45 ans et plus"]},
@@ -438,7 +438,7 @@ function render(){
   } else if(q.type=="scale"){
     h+='<div class="scale">'+[1,2,3,4,5].map(function(n,k){return '<button class="opt" style="--n:'+k+'" data-v="'+n+'">'+n+'</button>'}).join("")+'</div><div class="lab"><span>'+esc(q.l[0])+'</span><span>'+esc(q.l[1])+'</span></div>';
   } else if(q.type=="geo"){h+='<div class="geo"><label>Pays<select id="gp"></select></label><label>Ville<span class="cb"><input type="text" id="gv" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez votre ville"></span></label><label>Quartier ou commune (facultatif)<span class="cb"><input type="text" id="gq" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez"></span></label></div>';
-  } else if(q.type=="ident"){h+='<div class="idn"><label>Nom et prénom<input type="text" id="inA" autocomplete="name" autocapitalize="words" placeholder="Ex. Rakoto Jean"></label><label>WhatsApp (facultatif)<input type="tel" id="inB" autocomplete="tel" inputmode="tel" placeholder="034 00 000 00"></label><label>E-mail (facultatif)<input type="email" id="inC" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="nom@mail.com"></label></div>';
+  } else if(q.type=="ident"){h+='<div class="idn"><label>Prénom<input type="text" id="inP" autocomplete="given-name" autocapitalize="words" placeholder="Ex. Jean"></label><label>Nom<input type="text" id="inA" autocomplete="family-name" autocapitalize="words" placeholder="Ex. Rakoto"></label><label>WhatsApp (facultatif)<input type="tel" id="inB" autocomplete="tel" inputmode="tel" placeholder="034 00 000 00"></label><label>E-mail (pour vous tenir au courant des évolutions d\'Agora)<input type="email" id="inC" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="nom@mail.com"></label></div>';
   } else if(q.type=="long"){h+='<textarea id="in" rows="4" maxlength="600" placeholder="'+esc(q.ph||"")+'"></textarea>';
   } else if(q.type=="text"){h+='<input type="text" id="in" placeholder="'+esc(q.ph||"")+'" autocomplete="off">';
   } else if(q.type=="consent"){h+='<div class="opts one-col"><button class="opt" id="cons" style="--n:0"><span class="k"></span>J\'accepte d\'être recontacté(e) et que mes réponses servent à améliorer Agora</button></div>';}
@@ -450,7 +450,7 @@ function countUp(el,to){var t0=performance.now();(function f(n){var p=Math.min((
 function restore(q){
   var v=A[q.id];if(v==null)return;
   if(q.type=="ar"){return}
-  if(q.type=="ident"){$("#inA").value=A.nom||"";$("#inB").value=A.whatsapp||"";$("#inC").value=A.email||"";return}
+  if(q.type=="ident"){$("#inP").value=A.prenom||"";$("#inA").value=A.nom||"";$("#inB").value=A.whatsapp||"";$("#inC").value=A.email||"";return}
   if(q.type=="consent"){$("#cons").classList.add("on");$("#cons .k").textContent="✓";return}
   if(q.type=="text"||q.type=="long"){$("#in").value=v;return}
   var arr=[].concat(v);
@@ -480,12 +480,12 @@ function wire(q){
   });
   if(q.type=="consent")$("#cons").onclick=function(e){ripple(this,e);this.classList.toggle("on");$("#cons .k").textContent=this.classList.contains("on")?"✓":""};
   if(q.type=="geo")wireGeo();
-  var inp=$("#in")||$("#inA");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},500);
+  var inp=$("#in")||$("#inP");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},500);
 }
 function read(q){
   if(q.type=="price"||q.type=="scale"||q.type=="one"){var b=document.querySelector(".opt.on");if(!b)return null;if(b.hasAttribute("data-other")){var t=$("#othin").value.trim();return t?"Autre : "+t:null}return b.dataset.v}
   if(q.type=="many"){var r=[].map.call(document.querySelectorAll(".opt.on"),function(x){return x.hasAttribute("data-other")?($("#othin").value.trim()?"Autre : "+$("#othin").value.trim():null):x.dataset.v}).filter(Boolean);return r.length?r:null}
-  if(q.type=="ident"){var nm=$("#inA").value.trim(),wa=$("#inB").value.trim(),em=$("#inC").value.trim();window.identErr="Indiquez votre nom et prénom pour continuer.";if(!nm)return null;if(em&&!/^\S+@\S+\.\S+$/.test(em)){window.identErr="Cette adresse e-mail semble incorrecte.";return null}A.nom=nm;A.whatsapp=wa;A.email=em;return nm}
+  if(q.type=="ident"){var pr=$("#inP").value.trim(),nm=$("#inA").value.trim(),wa=$("#inB").value.trim(),em=$("#inC").value.trim();if(!pr||!nm){window.identErr="Indiquez votre prénom et votre nom pour continuer.";return null}if(!em){window.identErr="Indiquez votre e-mail pour continuer.";return null}if(!/^\S+@\S+\.\S+$/.test(em)){window.identErr="Cette adresse e-mail semble incorrecte.";return null}A.prenom=pr;A.nom=nm;A.whatsapp=wa;A.email=em;return pr+" "+nm}
   if(q.type=="consent")return $("#cons").classList.contains("on")?"Oui":null;
   if(q.type=="geo"){var p=$("#gp").value;if(!p)return null;A.pays=p;A.quartier=$("#gq").value.trim();return ($("#gv").value.trim()||"(ville non précisée)")+", "+p}
   var e=$("#in");return e&&e.value.trim()?e.value.trim():null;
