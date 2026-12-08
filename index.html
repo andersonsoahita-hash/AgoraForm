@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agora by Stephen · Votre avis</title>
-<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 4 minutes.">
+<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 3 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agora by Stephen">
 <meta property="og:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (4 min).">
-<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=4">
+<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (3 min).">
+<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://andersonsoahita-hash.github.io/AgoraForm/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=4">
+<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=5">
 <meta name="theme-color" content="#0B0807">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -211,33 +211,24 @@ var Q = [
  {ch:0,id:"ville",t:"Où vivez-vous ?",s:"Cela nous aide à savoir où lancer Agora en premier. Seul le pays est obligatoire.",type:"geo"},
  {ch:0,id:"situation",t:"Quelle est votre situation ?",type:"one",other:"Autre…",o:["Étudiant(e)","Salarié(e)","Entrepreneur / indépendant(e)","En recherche d'emploi"]},
  {ch:1,id:"aisance",t:"Devant plusieurs personnes, vous êtes…",type:"scale",l:["Pas du tout à l'aise","Très à l'aise"]},
- {ch:1,id:"situations",t:"Où voulez-vous mieux parler ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Exposé, soutenance","Entretien d'embauche","Réunion de travail","Pitch de mon projet","Vente, convaincre","Famille, événement","Avoir plus de confiance"]},
  {ch:1,id:"difficulte",t:"Votre plus grande difficulté ?",s:"2 réponses maximum.",type:"many",max:2,o:["Peur du jugement","Trac, voix qui tremble","Trous de mémoire","Manque de structure","Je parle trop vite","Gestes et regard","Improviser","Convaincre","Parler en français","Parler en anglais","Rien de précis"]},
- {ch:2,id:"peur",t:"Quand vous devez prendre la parole, qu'est-ce qui vous bloque vraiment ?",s:"2 réponses maximum.",type:"many",max:2,other:"Autre…",o:["La peur d'être jugé(e) ou moqué(e)","La peur de me tromper","Mon esprit se vide","Mon corps réagit (cœur, mains, voix)","Je ne sais pas par où commencer","Je n'ose pas donner mon avis","Rien, je suis à l'aise"]},
- {ch:2,id:"renonce",t:"Vous est-il déjà arrivé de ne pas parler alors que vous aviez quelque chose à dire ?",type:"one",o:["Oui, souvent","Oui, parfois","Rarement","Jamais"]},
- {ch:2,id:"cout",t:"Est-ce que cela vous a déjà coûté quelque chose ?",s:"3 réponses maximum.",type:"many",max:3,other:"Autre…",o:["Une bonne note","Un emploi ou un stage","Une idée que je n'ai pas défendue","Un client ou une vente","De la confiance en moi","Une relation ou une amitié","Rien de tout cela"]},
- {ch:2,id:"obstacle",t:"Qu'est-ce qui vous empêche de vous entraîner régulièrement ?",s:"2 réponses maximum.",type:"many",max:2,other:"Autre…",o:["Je n'ai pas le temps","Personne pour m'écouter et me corriger","Je n'aime pas me voir ou m'entendre","Je ne sais pas quoi travailler","Je manque de motivation seul(e)","Pas d'endroit calme","Rien de particulier"]},
- {ch:2,id:"voeu",t:"Si vous pouviez changer une seule chose dans votre façon de parler, ce serait quoi ?",s:"Quelques mots suffisent. Facultatif.",type:"long",opt:true,ph:"Par exemple : oser lever la main en classe…"},
+ {ch:2,id:"s_regard",t:"J'ai peur du regard et du jugement des autres quand je dois parler.",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
+ {ch:2,id:"s_tais",t:"Il m'est déjà arrivé de me taire alors que j'avais quelque chose à dire.",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
+ {ch:2,id:"s_perdu",t:"Ma difficulté à parler m'a déjà fait perdre une occasion (note, emploi, vente, idée).",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
+ {ch:2,id:"s_seul",t:"Seul(e), je n'arrive pas à m'entraîner : j'ai besoin d'être guidé(e).",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
+ {ch:2,id:"obstacle",t:"Qu'est-ce qui vous empêche le plus de vous entraîner ?",s:"2 réponses maximum.",type:"many",max:2,o:["Je n'ai pas le temps","Personne pour m'écouter et me corriger","Je n'aime pas me voir ou m'entendre","Je ne sais pas quoi travailler","Je manque de motivation seul(e)","Rien de particulier"]},
  {ch:3,id:"formation",t:"Avez-vous déjà suivi une formation en prise de parole ?",type:"one",o:["Oui, en présentiel","Oui, en ligne","Seulement des vidéos gratuites","Non, jamais"]},
- {ch:3,id:"paye",t:"Combien avez-vous payé environ ?",type:"one",o:["Rien, c'était gratuit","Moins de 50 000 Ar","50 000 à 150 000 Ar","150 000 à 300 000 Ar","Plus de 300 000 Ar","Je n'ai rien payé de ce genre"]},
  {ch:3,id:"manque",t:"Qu'est-ce qui vous a manqué ?",s:"2 réponses maximum.",type:"many",max:2,o:["Trop théorique","Pas assez de pratique","Pas de suivi personnel","Trop cher","Pas de certificat","Horaires impossibles","Pas adapté à Madagascar","Rien à redire"]},
- {ch:4,id:"appareil",t:"Sur quoi vous entraîneriez-vous ?",type:"one",o:["Mon téléphone","Mon ordinateur","Les deux"]},
  {ch:4,id:"connexion",t:"Votre connexion internet ?",type:"one",o:["Bonne, presque toujours","Moyenne","Souvent coupée ou lente"]},
- {ch:4,id:"temps",t:"Combien de temps par jour pourriez-vous y consacrer ?",type:"one",o:["5 à 10 minutes","10 à 20 minutes","20 à 40 minutes","Plus de 40 minutes"]},
  {ch:5,id:"utile",t:"Ce qui vous serait le plus utile ?",s:"3 réponses maximum.",type:"many",max:3,o:["Des cours par niveaux","Exercices sur mon téléphone","S'entraîner sans internet","Analyse de mes gestes (caméra)","Teleprompter pour mes discours","Tests et certificats","Défis entre membres","Coaching individuel","Communauté et rencontres","Devenir formateur"]},
  {ch:5,id:"frein",t:"Qu'est-ce qui pourrait vous faire hésiter ?",s:"2 réponses maximum.",type:"many",max:2,o:["Le prix","Je ne sais pas si ça marche","Manque de temps","Pas de connexion régulière","Je préfère le présentiel","Je ne connais pas Agora","Je ne vois pas de frein"]},
- {ch:5,id:"idee",t:"Une idée, un besoin ou une fonction que vous aimeriez trouver dans Agora ?",s:"Dites-le comme vous le pensez. Facultatif.",type:"long",opt:true,ph:"Votre idée…"},
  {ch:6,id:"budget",t:"Pour tout ce qu'Agora vous apporterait (cours, exercices, analyse de vos gestes, certificats, communauté), combien seriez-vous prêt à payer par mois ?",s:"Un seul choix : celui qui vous semble juste.",type:"one",o:["Moins de 20 000 Ar","20 000 à 35 000 Ar","35 000 à 45 000 Ar","45 000 à 60 000 Ar","60 000 à 80 000 Ar","80 000 à 120 000 Ar","Plus de 120 000 Ar"]},
  {ch:6,id:"p_30000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:30000},
  {ch:6,id:"p_45000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:45000},
  {ch:6,id:"p_60000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:60000},
  {ch:6,id:"p_100000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:100000},
- {ch:6,id:"forme",t:"Quelle forme de paiement vous convient ?",type:"one",o:["Abonnement mensuel","Abonnement annuel, 2 mois offerts","Un parcours complet avec certificat, en une fois","Séance de coaching à l'unité"]},
  {ch:6,id:"moyen",t:"Comment préférez-vous payer ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Mvola","Orange Money","Airtel Money","Carte bancaire","Virement"]},
  {ch:7,id:"coach_interet",t:"Un coaching individuel, ça vous intéresse ?",type:"one",o:["Oui, régulièrement","Oui, avant un événement précis","Peut-être plus tard","Non, pas pour moi"]},
- {ch:7,id:"coach_objectif",t:"Pour quel besoin précis ?",s:"2 réponses maximum.",type:"many",max:2,other:"Autre…",o:["Préparer un entretien","Préparer un pitch","Réussir une soutenance","Vaincre le trac","Voix et diction","Gestes et présence","Convaincre, vendre","Parler en réunion","Parler en anglais"]},
- {ch:7,id:"coach_format",t:"Sous quelle forme ?",type:"one",o:["En visio","En personne","Les deux","Peu importe"]},
- {ch:7,id:"coach_freq",t:"À quel rythme ?",type:"one",o:["Une seule séance","1 fois par mois","2 fois par mois","1 fois par semaine"]},
  {ch:7,id:"coach_prix",t:"Pour une séance d'une heure entièrement dédiée à votre cas, quel budget maximum ?",type:"one",o:["Moins de 30 000 Ar","30 000 à 60 000 Ar","60 000 à 100 000 Ar","100 000 à 150 000 Ar","150 000 à 250 000 Ar","Plus de 250 000 Ar"]},
  {ch:8,id:"tester",t:"Voulez-vous tester Agora en avant-première ?",type:"one",o:["Oui, avec plaisir","Peut-être","Non, merci"]},
  {ch:8,id:"contact",t:"Votre WhatsApp ou e-mail pour recevoir l'accès",s:"Facultatif.",type:"text",opt:true,ph:"034 00 000 00 ou nom@mail.com"},
@@ -423,7 +414,7 @@ function render(){
   progress();
   var c=document.createElement("div");c.className="card"+(back?" back":"");
   if(i<0){
-    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 4 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
+    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 3 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
     stage.replaceChildren(c);vidFS($("#vd"));$("#go").onclick=next;return;
   }
   if(i>=total){thanks(c);return}
