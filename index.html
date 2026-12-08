@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agora by Stephen · Votre avis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0807;--panel:rgba(30,23,21,.62);--line:rgba(255,255,255,.1);--red:#A8301C;--red2:#D2482C;--gold:#E8C35A;--txt:#F4F1EE;--mute:#ADA39D;--good:#6fd39a;--bad:#ff7a63}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:5}
+.aurora{position:fixed;inset:-25%;z-index:0;background:
+ radial-gradient(38% 38% at 18% 18%,rgba(168,48,28,.55),transparent 70%),
+ radial-gradient(34% 34% at 86% 78%,rgba(232,195,90,.22),transparent 70%),
+ radial-gradient(30% 30% at 70% 12%,rgba(120,30,60,.28),transparent 70%);
+ animation:drift 16s ease-in-out infinite alternate;filter:blur(8px)}
+@keyframes drift{0%{transform:translate(-3%,-2%) rotate(0) scale(1)}100%{transform:translate(4%,3%) rotate(6deg) scale(1.15)}}
+.spot{position:fixed;z-index:1;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,195,90,.13),transparent);pointer-events:none;left:50%;top:40%;transition:left .25s ease-out,top .25s ease-out}
+#app{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;width:100%;margin:0 auto 12px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:24px;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+.logo small{display:block;font-family:'DM Sans';font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-top:-3px}
+#count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.segs{max-width:760px;width:100%;margin:0 auto 20px;display:flex;gap:6px}
+.seg{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red2),var(--gold));border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+main{flex:1;max-width:760px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.card{width:100%;animation:in .55s cubic-bezier(.2,.9,.25,1) both}
+.card.back{animation-name:inb}
+.card.out{animation:outa .3s ease-in both}
+@keyframes in{from{opacity:0;transform:translateX(46px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-46px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes outa{to{opacity:0;transform:translateX(-40px) scale(.98);filter:blur(6px)}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.tag::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+h1,h2{font-family:Fraunces,serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,8vw,60px)}
+h2{font-size:clamp(25px,5vw,36px);margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:22px;max-width:56ch}
+.opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.opts.one-col{grid-template-columns:1fr}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:16px 17px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:16px;color:var(--txt);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;opacity:0;animation:rise .5s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(var(--n)*55ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.opt:hover{border-color:rgba(232,195,90,.7);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(232,195,90,.2)}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:9px;border:1.5px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute);transition:all .2s}
+.opt.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(232,195,90,.18),rgba(168,48,28,.2));box-shadow:0 0 0 1px rgba(232,195,90,.35),0 12px 34px rgba(168,48,28,.25)}
+.opt.on .k{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.12) rotate(-6deg)}
+.rip{position:absolute;border-radius:50%;background:rgba(232,195,90,.35);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(7);opacity:0}}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.scale .opt{justify-content:center;font-size:30px;font-weight:800;padding:26px 0;font-family:Fraunces,serif}
+.lab{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:12px}
+.oth{margin-top:10px;grid-column:1/-1;display:none}
+.oth.show{display:block;animation:rise .35s forwards}
+input[type=text]{width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;padding:15px 16px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,195,90,.12)}
+.price{text-align:center;padding:8px 0 4px}
+.amt{font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,14vw,96px);line-height:1;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.amt small{font-size:.32em;font-weight:700;margin-left:8px;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.eur{color:var(--mute);margin:4px 0 20px}
+.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.rate{grid-template-columns:1fr}}
+.rate .opt{justify-content:center;font-weight:700;padding:19px 12px;text-align:center}
+.rate .opt[data-v="Trop bas"]:hover,.rate .opt.on[data-v="Trop bas"]{border-color:#8fb4ff}
+.rate .opt[data-v="Bonne affaire"]:hover,.rate .opt.on[data-v="Bonne affaire"]{border-color:var(--good)}
+.rate .opt[data-v="Cher mais possible"]:hover,.rate .opt.on[data-v="Cher mais possible"]{border-color:var(--gold)}
+.rate .opt[data-v="Trop cher"]:hover,.rate .opt.on[data-v="Trop cher"]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1.3em}
+.nav{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:15px 30px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;transition:transform .18s,box-shadow .18s,opacity .2s;box-shadow:0 10px 28px rgba(168,48,28,.45);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.2s infinite}
+@keyframes sheen{60%,100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:disabled::after{display:none}
+.ghost{background:none;box-shadow:none;color:var(--mute);padding:15px 10px;font-weight:500}
+.ghost::after{display:none}
+.key{color:var(--mute);font-size:13px}
+@media (max-width:560px){.key{display:none}}
+/* intro */
+.hero{display:grid;gap:22px}
+.vid{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(168,48,28,.3);background:#000;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid::before{content:"";position:absolute;inset:-2px;border-radius:24px;padding:2px;background:conic-gradient(from var(--a,0deg),transparent,var(--gold),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;z-index:2}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.words span{display:inline-block;opacity:0;transform:translateY(24px);animation:rise .7s cubic-bezier(.2,.9,.25,1) forwards;margin-right:.26em}
+/* chapter */
+.chap{text-align:center;animation:in .6s both}
+.chap .num{font-family:Fraunces,serif;font-weight:800;font-size:clamp(90px,26vw,200px);line-height:.9;background:linear-gradient(180deg,rgba(232,195,90,.9),rgba(168,48,28,.2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:zoom 1.3s ease-out both}
+@keyframes zoom{from{transform:scale(.7);opacity:0;letter-spacing:.3em}to{transform:none;opacity:1}}
+.chap h2{font-size:clamp(30px,7vw,48px);margin-top:6px}
+.chap p{color:var(--mute)}
+/* thanks */
+.thanks{text-align:center}
+.check{width:120px;height:120px;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 24px rgba(232,195,90,.55))}
+.check circle{fill:rgba(232,195,90,.08);stroke:var(--gold);stroke-width:3;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1s .1s ease-out forwards,fillc .6s .9s forwards}
+.check path{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:draw .6s .8s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillc{to{fill:rgba(232,195,90,.2)}}
+.thanks h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:rise .8s cubic-bezier(.2,.9,.25,1) forwards}
+.thanks .sub{margin:16px auto 0;opacity:0;animation:rise .8s 1.5s forwards}
+.thanks .nav{justify-content:center;opacity:0;animation:rise .8s 2s forwards}
+footer{max-width:760px;width:100%;margin:16px auto 0;text-align:center;color:var(--mute);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.opt{opacity:1}}
+
+/* ---- décor Agora ---- */
+#pill{position:fixed;left:0;right:0;bottom:0;height:clamp(120px,24vh,230px);z-index:0;pointer-events:none;opacity:.55;-webkit-mask:linear-gradient(0deg,#000 40%,transparent);mask:linear-gradient(0deg,#000 40%,transparent)}
+#pill svg{width:100%;height:100%}
+.rings{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:-1}
+.rings i{position:absolute;left:0;top:0;border:1px solid rgba(232,195,90,.16);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:ring 7s linear infinite}
+.rings i:nth-child(1){width:360px;height:360px}.rings i:nth-child(2){width:360px;height:360px;animation-delay:2.3s}.rings i:nth-child(3){width:360px;height:360px;animation-delay:4.6s}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+main{position:relative}
+.ribbon{max-width:760px;width:100%;margin:0 auto 16px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ribbon div{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+.ribbon span{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-size:13px;color:var(--mute)}
+.ribbon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes mq{to{transform:translateX(-50%)}}
+#side{display:none;position:fixed;left:0;top:0;bottom:0;width:42vw;z-index:2;padding:48px 3vw 48px 4vw;flex-direction:column;justify-content:center;gap:26px;border-right:1px solid var(--line);background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
+#side .big{font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,6.2vw,96px);line-height:.95;letter-spacing:-1px}
+#side .big em{font-style:normal;color:var(--gold)}
+#side .tl{color:var(--mute);font-size:18px;max-width:30ch}
+#side .stack{position:relative;height:150px;max-width:440px}
+#side .fc{position:absolute;inset:0;display:flex;gap:16px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:rgba(30,23,21,.7);backdrop-filter:blur(14px);opacity:0;transform:translateY(24px) scale(.96);transition:all .7s cubic-bezier(.2,.9,.25,1)}
+#side .fc.on{opacity:1;transform:none}
+#side .fc.pre{transform:translateY(-24px) scale(.96)}
+#side .ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(168,48,28,.5),rgba(232,195,90,.25));border:1px solid rgba(232,195,90,.35)}
+#side .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#side .fc b{display:block;font-family:Fraunces,serif;font-size:21px;margin-bottom:2px}
+#side .fc small{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+#eq{display:flex;align-items:flex-end;gap:5px;height:54px}
+#eq i{flex:none;width:6px;border-radius:4px;background:linear-gradient(180deg,var(--gold),var(--red));height:20%;animation:eq 1.1s ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+@keyframes eq{50%{height:100%}}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .4s}.dots i.on{background:var(--gold);width:22px;border-radius:5px}
+@media (min-width:1000px){
+ #side{display:none!important}
+ #pill{height:clamp(160px,30vh,300px);opacity:.7}
+ .ribbon{display:block;max-width:760px}
+}
+.endvid{margin-top:34px;text-align:left}
+.endvid .tag{margin-bottom:10px}
+/* sobre et pro */
+#bg,.spot,.rings,.ribbon{display:none!important}
+.aurora{opacity:.35!important;animation:none!important}
+#pill{opacity:.28!important;height:clamp(110px,20vh,200px)!important}
+body{background:#0B0807}
+.geo{display:grid;gap:14px}.geo label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.geo input,.geo select{font-size:16px}
+.geo select{width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;font-size:16px;padding:15px 16px;outline:none}
+.geo select option{background:#14100f;color:#F4F1EE}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div id="pill"></div><aside id="side"><div class="logo" style="font-size:22px"><i></i><div>Agora<small>by Stephen</small></div></div><div class="big">Parlez.<br><em>Convainquez.</em><br>Marquez.</div><p class="tl">La place publique de l'art oratoire : se former, s'entraîner, prouver son niveau.</p><div class="stack" id="stack"></div><div class="dots" id="dots"></div><div id="eq"></div></aside><div class="spot" id="spot"></div><canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div id="app">
+  <header><div class="logo"><i></i><div>Agora<small>by Stephen</small></div></div><div id="count"></div></header>
+  <div class="segs" id="segs"></div><div class="ribbon"><div id="rib"></div></div>
+  <main><div class="rings"><i></i><i></i><i></i></div><div id="stage" style="width:100%"></div></main>
+  <footer>Vos réponses sont confidentielles et servent uniquement à améliorer Agora.</footer>
+</div>
+<script>
+/* ===== À CONFIGURER : collez ici l'URL de votre application Web Apps Script ===== */
+var ENDPOINT = "";
+/* ================================================================================ */
+
+var CH = [
+ ["Vous","Quelques mots pour faire connaissance"],
+ ["Parler en public","Votre rapport à la prise de parole"],
+ ["Votre parcours","Ce que vous avez déjà essayé"],
+ ["Votre quotidien","Comment vous vous entraîneriez"],
+ ["Vos attentes","Ce qui compte pour vous"],
+ ["Le juste prix","Pas de bonne réponse : dites ce que vous ressentez"],
+ ["Le coaching","Un accompagnement personnel, selon votre cas"],
+ ["La suite","Presque fini"]
+];
+var Q = [
+ {ch:0,id:"age",t:"Quelle est votre tranche d'âge ?",type:"one",o:["Moins de 18 ans","18-24 ans","25-34 ans","35-44 ans","45 ans et plus"]},
+ {ch:0,id:"ville",t:"Où vivez-vous ?",s:"Cela nous aide à savoir où lancer Agora en premier. Seul le pays est obligatoire.",type:"geo"},
+ {ch:0,id:"situation",t:"Quelle est votre situation ?",type:"one",other:"Autre…",o:["Étudiant(e)","Salarié(e)","Entrepreneur / indépendant(e)","En recherche d'emploi"]},
+ {ch:1,id:"aisance",t:"Devant plusieurs personnes, vous êtes…",type:"scale",l:["Pas du tout à l'aise","Très à l'aise"]},
+ {ch:1,id:"situations",t:"Où voulez-vous mieux parler ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Exposé, soutenance","Entretien d'embauche","Réunion de travail","Pitch de mon projet","Vente, convaincre","Famille, événement","Avoir plus de confiance"]},
+ {ch:1,id:"difficulte",t:"Votre plus grande difficulté ?",s:"2 réponses maximum.",type:"many",max:2,o:["Peur du jugement","Trac, voix qui tremble","Trous de mémoire","Manque de structure","Je parle trop vite","Gestes et regard","Improviser","Convaincre","Parler en français","Parler en anglais","Rien de précis"]},
+ {ch:2,id:"formation",t:"Avez-vous déjà suivi une formation en prise de parole ?",type:"one",o:["Oui, en présentiel","Oui, en ligne","Seulement des vidéos gratuites","Non, jamais"]},
+ {ch:2,id:"paye",t:"Combien avez-vous payé environ ?",type:"one",o:["Rien, c'était gratuit","Moins de 50 000 Ar","50 000 à 150 000 Ar","150 000 à 300 000 Ar","Plus de 300 000 Ar","Je n'ai rien payé de ce genre"]},
+ {ch:2,id:"manque",t:"Qu'est-ce qui vous a manqué ?",s:"2 réponses maximum.",type:"many",max:2,o:["Trop théorique","Pas assez de pratique","Pas de suivi personnel","Trop cher","Pas de certificat","Horaires impossibles","Pas adapté à Madagascar","Rien à redire"]},
+ {ch:3,id:"appareil",t:"Sur quoi vous entraîneriez-vous ?",type:"one",o:["Mon téléphone","Mon ordinateur","Les deux"]},
+ {ch:3,id:"connexion",t:"Votre connexion internet ?",type:"one",o:["Bonne, presque toujours","Moyenne","Souvent coupée ou lente"]},
+ {ch:3,id:"temps",t:"Combien de temps par jour pourriez-vous y consacrer ?",type:"one",o:["5 à 10 minutes","10 à 20 minutes","20 à 40 minutes","Plus de 40 minutes"]},
+ {ch:4,id:"utile",t:"Ce qui vous serait le plus utile ?",s:"3 réponses maximum.",type:"many",max:3,o:["Des cours par niveaux","Exercices sur mon téléphone","S'entraîner sans internet","Analyse de mes gestes (caméra)","Teleprompter pour mes discours","Tests et certificats","Défis entre membres","Coaching individuel","Communauté et rencontres","Devenir formateur"]},
+ {ch:4,id:"frein",t:"Qu'est-ce qui pourrait vous faire hésiter ?",s:"2 réponses maximum.",type:"many",max:2,o:["Le prix","Je ne sais pas si ça marche","Manque de temps","Pas de connexion régulière","Je préfère le présentiel","Je ne connais pas Agora","Je ne vois pas de frein"]},
+ {ch:5,id:"p_10000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:10000},
+ {ch:5,id:"p_20000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:20000},
+ {ch:5,id:"p_30000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:30000},
+ {ch:5,id:"p_45000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:45000},
+ {ch:5,id:"p_60000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:60000},
+ {ch:5,id:"p_80000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:80000},
+ {ch:5,id:"p_100000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:100000},
+ {ch:5,id:"forme",t:"Quelle forme de paiement vous convient ?",type:"one",o:["Abonnement mensuel","Abonnement annuel, 2 mois offerts","Un parcours complet avec certificat, en une fois","Séance de coaching à l'unité"]},
+ {ch:5,id:"moyen",t:"Comment préférez-vous payer ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Mvola","Orange Money","Airtel Money","Carte bancaire","Virement"]},
+ {ch:6,id:"coach_interet",t:"Un coaching individuel, ça vous intéresse ?",type:"one",o:["Oui, régulièrement","Oui, avant un événement précis","Peut-être plus tard","Non, pas pour moi"]},
+ {ch:6,id:"coach_objectif",t:"Pour quel besoin précis ?",s:"2 réponses maximum.",type:"many",max:2,other:"Autre…",o:["Préparer un entretien","Préparer un pitch","Réussir une soutenance","Vaincre le trac","Voix et diction","Gestes et présence","Convaincre, vendre","Parler en réunion","Parler en anglais"]},
+ {ch:6,id:"coach_format",t:"Sous quelle forme ?",type:"one",o:["En visio","En personne","Les deux","Peu importe"]},
+ {ch:6,id:"coach_freq",t:"À quel rythme ?",type:"one",o:["Une seule séance","1 fois par mois","2 fois par mois","1 fois par semaine"]},
+ {ch:6,id:"coach_prix",t:"Pour une séance d'une heure entièrement dédiée à votre cas, quel budget maximum ?",type:"one",o:["Moins de 30 000 Ar","30 000 à 60 000 Ar","60 000 à 100 000 Ar","100 000 à 150 000 Ar","150 000 à 250 000 Ar","Plus de 250 000 Ar"]},
+ {ch:7,id:"tester",t:"Voulez-vous tester Agora en avant-première ?",type:"one",o:["Oui, avec plaisir","Peut-être","Non, merci"]},
+ {ch:7,id:"contact",t:"Votre WhatsApp ou e-mail pour recevoir l'accès",s:"Facultatif.",type:"text",opt:true,ph:"034 00 000 00 ou nom@mail.com"},
+ {ch:7,id:"consent",t:"Dernière étape",s:"Un clic et c'est envoyé.",type:"consent"}
+];
+/* ordre aléatoire des prix : évite d'influencer les réponses */
+(function(){var a=Q.filter(function(q){return q.type=="price"}),f=Q.findIndex(function(q){return q.type=="price"});
+ for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}
+ a.forEach(function(q,k){Q[f+k]=q})})();
+
+var A={},i=-1,back=false,total=Q.length,busy=false;
+var $=function(s){return document.querySelector(s)};
+var stage=$("#stage");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+/* segments de progression par chapitre */
+var segs=$("#segs");CH.forEach(function(){segs.insertAdjacentHTML("beforeend","<div class='seg'><i></i></div>")});
+function progress(){
+  var bars=segs.querySelectorAll("i");
+  CH.forEach(function(c,ci){
+    var idx=Q.map(function(q,k){return q.ch==ci?k:-1}).filter(function(k){return k>=0});
+    var done=idx.filter(function(k){return k<i}).length;
+    bars[ci].style.width=(i>=total?100:done/idx.length*100)+"%";
+  });
+  $("#count").textContent=(i>=0&&i<total)?(i+1)+" / "+total:"";
+}
+function words(t){return t.split(" ").map(function(w,k){return "<span style='animation-delay:"+(k*90+100)+"ms'>"+esc(w)+"</span>"}).join("")}
+var GEO=(function(){
+    var L=function(s){return s.split('|').map(function(x){return x.trim()}).filter(Boolean)};
+    var MG={
+      'Antananarivo':L('Analakely|Andohan’Analakely|Antaninarenina|Ambatonakanga|Ambohijatovo|Antsahavola|Behoririka|Tsaralalana|Isotry|Ampefiloha|Ankadifotsy|Ankadimbahoaka|Ankazomanga|Andavamamba|Anosy|Anosibe|Anosizato|Mahamasina|Ambodivona|Ambanidia|Antanimena|Ankorondrano|Andraharo|Ivandry|Alarobia|Analamahitsy|Ambatobe|Ambohimanarina|Ankatso|Ambohipo|Ambatomaro|Ambohibao|Manakambahiny|Tsiadana|Besarety|Isoraka|Faravohitra|Soanierana|Ampandrana|Ambolokandrina|67 Ha|Antohomadinika|Ambohitrarahaba|Ampasamadinika|Itaosy|Ivato|Talatamaty|Ampitatafika|Alasora|Ambohimangakely|Sabotsy Namehana|Mahitsy|Ankadikely Ilafy'),
+      'Toamasina':L('Analakininina|Ampasimadinika|Ambodimanga|Ambohijafy|Ankirihiry|Barikadimy|Bazar Be|Mangarano|Morarano|Tanambao V|Tanambao I|Anjoma|Antanamadinika|Ambatomena|Bazarbe|Ambalamanasy|Tanambao Verrerie'),
+      'Mahajanga':L('Mahabibo|Amborovy|Antanimasaja|Tsaramandroso|Abattoir|Ambalavola|Antsahamamy|Mahamasina|Tanambao|Ambovoalanana|Antsanitia'),
+      'Fianarantsoa':L('Tsianolondroa|Isaha|Ambozontany|Anjoma|Antarandolo|Andrainjato|Ampasambazaha|Ambalapaiso|Mandrosoa|Ankofafa'),
+      'Antsirabe':L('Antanambao|Mahazoarivo|Andranomanalina|Ambalamanakana|Antsenakely|Ambohimena|Ambohitsara|Tsarahonenana|Vinany'),
+      'Antsiranana (Diego-Suarez)':L('Tanambao|Scama|Ambalamanasy|Mahavanona|Morafeno|Ambohimarina|Ankorika|Ramena|Antanamitarana'),
+      'Toliara (Tuléar)':L('Ankilifaly|Tanambao|Betania|Mahavatse|Sanfily|Andaboly|Besakoa|Ambohimahavelona'),
+      'Nosy Be (Hell-Ville)':L('Hell-Ville|Ambatoloaka|Andilana|Dar-es-Salam|Marodoka')
+    };
+    var MGV=L('Ambatolampy|Ambatondrazaka|Ambilobe|Ambohimahasoa|Ambositra|Ambovombe|Amparafaravola|Andapa|Andoany|Anjozorobe|Ankazobe|Antalaha|Antanifotsy|Antsohihy|Arivonimamo|Bealanana|Befandriana Nord|Betafo|Betioky|Betroka|Brickaville|Faratsiho|Farafangana|Fénérive-Est (Fenoarivo Atsinanana)|Fort-Dauphin (Tôlagnaro)|Ifanadiana|Ihosy|Maevatanana|Mahanoro|Maintirano|Mampikony|Manakara|Manandriana|Mananjary|Mandritsara|Maroantsetra|Marolambo|Miandrivazo|Moramanga|Morombe|Morondava|Port-Bergé (Boriziny)|Sainte-Marie (Ambodifotatra)|Sambava|Tsiroanomandidy|Vangaindrano|Vatomandry|Vavatenina|Vohémar (Iharana)|Vohipeno|Antsirabe II|Ankazoabo|Ambanja|Analalava|Besalampy|Anosibe An’ala|Ambohidratrimo|Ambohimanga Rova|Manjakandriana|Andramasina|Ambohimalaza|Fenoarivo Be');
+    var CITY_MG=Object.keys(MG).concat(MGV).filter(function(x,i,a){return a.indexOf(x)===i});
+    var rom=function(n){return n===1?'1er':n+'e'};
+    var arr=function(max,p){var o=[];for(var i=1;i<=max;i++)o.push(rom(i)+' arrondissement'+(p?'':''));return o};
+    var FR={
+      'Paris':arr(20).concat(L('Montmartre|Le Marais|Belleville|Ménilmontant|Bercy|Bastille|République|Châtelet-Les Halles|Quartier Latin|Saint-Germain-des-Prés|Montparnasse|Pigalle|Batignolles|La Villette|Canal Saint-Martin|Oberkampf|Nation|Place d’Italie|Butte-aux-Cailles|Bir-Hakeim|Trocadéro|Champs-Élysées|Opéra|Gare du Nord|Gare de l’Est|Gare de Lyon|La Défense (Puteaux/Courbevoie)')),
+      'Marseille':arr(16).concat(L('Vieux-Port|Le Panier|La Joliette|Noailles|Castellane|Prado|Endoume|Saint-Barnabé|La Belle de Mai|Les Goudes|Saint-Charles|Cinq-Avenues|Longchamp|La Plaine|Saint-Henri|L’Estaque|La Capelette|Mazargues|Les Chartreux|La Rose|Saint-Jérôme')),
+      'Lyon':arr(9).concat(L('Part-Dieu|Vieux Lyon|Confluence|La Croix-Rousse|Bellecour|Perrache|Gerland|Monplaisir|Guillotière|Vaise|Les Brotteaux|Saxe-Gambetta')),
+      'Toulouse':L('Capitole|Saint-Cyprien|Carmes|Les Minimes|Jolimont|Rangueil|Arènes|Compans-Caffarelli|Mirail|Purpan|Empalot|Saint-Michel'),
+      'Nice':L('Vieux-Nice|Promenade des Anglais|Libération|Riquier|Cimiez|Saint-Roch|Les Arènes|L’Ariane|Fabron|Magnan'),
+      'Nantes':L('Centre-ville|Île de Nantes|Bouffay|Talensac|Chantenay|Doulon|Beaulieu|Zola|Erdre|Saint-Herblain (limite)'),
+      'Montpellier':L('Écusson|Antigone|Port Marianne|Beaux-Arts|Les Arceaux|Mosson|Hôpitaux-Facultés|Cévennes|Croix d’Argent'),
+      'Strasbourg':L('Grande Île|Krutenau|Neudorf|Robertsau|Esplanade|Cronenbourg|Meinau|Neuhof|Orangerie'),
+      'Bordeaux':L('Saint-Pierre|Chartrons|Bastide|Saint-Michel|Mériadeck|Caudéran|Bacalan|Saint-Augustin|Nansouty'),
+      'Lille':L('Vieux-Lille|Wazemmes|Fives|Lille-Sud|Moulins|Vauban-Esquermes|Saint-Maurice Pellevoisin|Euralille')
+    };
+    var FRV=L('Rennes|Reims|Le Havre|Saint-Étienne|Toulon|Grenoble|Dijon|Angers|Nîmes|Villeurbanne|Clermont-Ferrand|Le Mans|Aix-en-Provence|Brest|Tours|Amiens|Limoges|Perpignan|Metz|Besançon|Orléans|Rouen|Mulhouse|Caen|Nancy|Avignon|Cannes|La Rochelle|Poitiers|Pau|Bayonne|Annecy|Chambéry|Valence|Saint-Nazaire|Cergy|Pontoise|Versailles|Boulogne-Billancourt|Saint-Denis|Montreuil|Argenteuil|Nanterre|Créteil|Vitry-sur-Seine|Aubervilliers|Colombes|Courbevoie|Asnières-sur-Seine|Aulnay-sous-Bois|Rueil-Malmaison|Champigny-sur-Marne|Saint-Maur-des-Fossés|Issy-les-Moulineaux|Noisy-le-Grand|Évry-Courcouronnes|Massy|Meaux|Melun|Lognes|Ferrières-en-Brie|Torcy|Champs-sur-Marne|Noisiel|Chelles|Bussy-Saint-Georges|Pantin|Bobigny|Drancy|Sarcelles|Villejuif|Ivry-sur-Seine|Clichy|Levallois-Perret|Neuilly-sur-Seine|Saint-Ouen|Gennevilliers|Antony|Clamart|Montrouge|Vincennes|Fontenay-sous-Bois|Rosny-sous-Bois|Sevran|Villepinte|Le Blanc-Mesnil|Bondy|Les Lilas|Malakoff|Gentilly|Le Kremlin-Bicêtre|Arcueil|Cachan|Fresnes|Orly|Choisy-le-Roi|Thiais|Savigny-sur-Orge|Juvisy-sur-Orge|Palaiseau|Orsay|Gif-sur-Yvette|Corbeil-Essonnes|Fontainebleau|Provins|Coulommiers|Sartrouville|Poissy|Saint-Germain-en-Laye|Mantes-la-Jolie|Rambouillet|Les Mureaux|Marne-la-Vallée|Chessy|Serris|Émerainville|Pontault-Combault|Roissy-en-Brie|Brie-Comte-Robert|Lagny-sur-Marne|Villeparisis|Mitry-Mory|Tremblay-en-France|Gagny|Montfermeil|Livry-Gargan|Neuilly-sur-Marne|Neuilly-Plaisance|Villiers-sur-Marne|Chennevières-sur-Marne|Ozoir-la-Ferrière|Gretz-Armainvilliers|Tournan-en-Brie|Guermantes|Collégien|Croissy-Beaubourg|Pontcarré|Ormesson-sur-Marne|Sucy-en-Brie|Boissy-Saint-Léger|Limeil-Brévannes|Villeneuve-Saint-Georges|Alfortville|Maisons-Alfort|Charenton-le-Pont|Saint-Mandé|Bagnolet|Romainville|Noisy-le-Sec|Le Pré-Saint-Gervais|Saint-Cloud|Sèvres|Meudon|Chatou|Houilles|Bezons|Franconville|Taverny|Éragny|Garges-lès-Gonesse|Gonesse|Villiers-le-Bel|Arnouville|Goussainville|Montmorency|Enghien-les-Bains|Épinay-sur-Seine|Stains|La Courneuve|Dugny|Le Bourget|Saint-Gratien|Sannois|Cormeilles-en-Parisis|Herblay|Conflans-Sainte-Honorine|Achères|Trappes|Élancourt|Montigny-le-Bretonneux|Saint-Quentin-en-Yvelines|Guyancourt|Vélizy-Villacoublay|Viroflay|Le Chesnay|Plaisir|Les Ulis|Orsay|Bures-sur-Yvette|Longjumeau|Chilly-Mazarin|Épinay-sur-Orge|Sainte-Geneviève-des-Bois|Brétigny-sur-Orge|Étampes|Dourdan|Arpajon|Montlhéry|Wissous|Paray-Vieille-Poste|Morangis|Chevilly-Larue|L’Haÿ-les-Roses|Bagneux|Châtillon|Fontenay-aux-Roses|Le Plessis-Robinson|Sceaux|Bourg-la-Reine|Antony');
+    var CITY_FR=Object.keys(FR).concat(FRV).filter(function(x,i,a){return a.indexOf(x)===i});
+    var OTH={
+      'Canada':L('Montréal|Québec|Laval|Gatineau|Longueuil|Sherbrooke|Trois-Rivières|Saguenay|Lévis|Terrebonne|Saint-Jean-sur-Richelieu|Repentigny|Brossard|Drummondville|Granby|Saint-Jérôme|Blainville|Mirabel|Mascouche|Boucherville|Rimouski|Shawinigan|Victoriaville|Rouyn-Noranda|Val-d’Or|Chicoutimi|Ottawa|Toronto|Mississauga|Brampton|Hamilton|Sudbury|Moncton|Dieppe|Edmundston|Fredericton|Winnipeg|Vancouver|Victoria|Calgary|Edmonton|Halifax|Regina|Saskatoon|Kingston|London'),
+      'Belgique':L('Bruxelles|Liège|Anvers|Gand|Charleroi|Namur|Louvain|Mons|Bruges|Tournai|Wavre|Louvain-la-Neuve|Arlon|Verviers'),
+      'Suisse':L('Genève|Lausanne|Zurich|Berne|Bâle|Fribourg|Neuchâtel|Sion|Lugano|Lucerne|Vevey|Montreux|Yverdon-les-Bains|La Chaux-de-Fonds|Delémont'),
+      'Luxembourg':L('Luxembourg-Ville|Esch-sur-Alzette|Differdange|Dudelange'),
+      'Monaco':L('Monaco'),
+      'Sénégal':L('Dakar|Thiès|Saint-Louis|Touba|Mbour|Kaolack|Ziguinchor|Rufisque|Pikine|Guédiawaye|Diourbel|Louga|Tambacounda|Kolda|Saly'),
+      'Côte d’Ivoire':L('Abidjan|Bouaké|Yamoussoukro|San-Pédro|Daloa|Korhogo|Man|Gagnoa|Divo|Abengourou|Grand-Bassam|Bingerville'),
+      'Cameroun':L('Douala|Yaoundé|Bafoussam|Garoua|Bamenda|Maroua|Ngaoundéré|Bertoua|Kribi|Limbé|Buea|Ebolowa'),
+      'RD Congo':L('Kinshasa|Lubumbashi|Goma|Mbuji-Mayi|Kisangani|Bukavu|Kolwezi|Likasi|Kananga|Matadi|Uvira'),
+      'Congo-Brazzaville':L('Brazzaville|Pointe-Noire|Dolisie|Nkayi|Ouesso'),
+      'Gabon':L('Libreville|Port-Gentil|Franceville|Oyem|Lambaréné'),
+      'Mali':L('Bamako|Sikasso|Ségou|Mopti|Kayes|Koutiala|Tombouctou|Gao'),
+      'Burkina Faso':L('Ouagadougou|Bobo-Dioulasso|Koudougou|Banfora|Ouahigouya'),
+      'Niger':L('Niamey|Zinder|Maradi|Agadez|Tahoua'),
+      'Tchad':L('N’Djamena|Moundou|Sarh|Abéché'),
+      'Togo':L('Lomé|Kara|Sokodé|Kpalimé|Atakpamé'),
+      'Bénin':L('Cotonou|Porto-Novo|Parakou|Abomey-Calavi|Djougou|Bohicon'),
+      'Guinée':L('Conakry|Kankan|Nzérékoré|Kindia|Labé'),
+      'Burundi':L('Bujumbura|Gitega|Ngozi'),
+      'Rwanda':L('Kigali|Butare (Huye)|Gisenyi (Rubavu)|Musanze'),
+      'Djibouti':L('Djibouti'),
+      'Comores':L('Moroni|Mutsamudu|Fomboni'),
+      'Maurice':L('Port-Louis|Curepipe|Quatre Bornes|Vacoas-Phoenix|Rose-Hill|Beau Bassin|Mahébourg|Grand-Baie'),
+      'Seychelles':L('Victoria|Anse Royale|Beau Vallon'),
+      'Maroc':L('Casablanca|Rabat|Marrakech|Fès|Tanger|Agadir|Meknès|Oujda|Kénitra|Tétouan|Salé|Témara'),
+      'Algérie':L('Alger|Oran|Constantine|Annaba|Blida|Sétif|Tlemcen|Béjaïa|Tizi Ouzou'),
+      'Tunisie':L('Tunis|Sfax|Sousse|Kairouan|Bizerte|Nabeul|Monastir'),
+      'Mauritanie':L('Nouakchott|Nouadhibou'),
+      'Centrafrique':L('Bangui'),
+      'Haïti':L('Port-au-Prince|Pétion-Ville|Cap-Haïtien|Gonaïves|Les Cayes|Jacmel'),
+      'La Réunion':L('Saint-Denis|Saint-Pierre|Saint-Paul|Le Tampon|Saint-Louis|Saint-André|Saint-Benoît|Le Port'),
+      'Mayotte':L('Mamoudzou|Dzaoudzi|Koungou'),
+      'Guadeloupe':L('Pointe-à-Pitre|Basse-Terre|Les Abymes|Le Gosier|Baie-Mahault'),
+      'Martinique':L('Fort-de-France|Le Lamentin|Schœlcher|Le Robert'),
+      'Guyane':L('Cayenne|Kourou|Saint-Laurent-du-Maroni|Matoury'),
+      'Nouvelle-Calédonie':L('Nouméa|Dumbéa|Païta|Mont-Dore'),
+      'Polynésie française':L('Papeete|Faa’a|Punaauia|Pirae'),
+      'Liban':L('Beyrouth|Tripoli|Saïda|Jounieh'),
+      'Allemagne':L('Berlin|Munich|Francfort|Hambourg|Cologne|Stuttgart|Düsseldorf|Leipzig|Dresde|Brême'),
+      'Italie':L('Rome|Milan|Naples|Turin|Florence|Bologne|Venise|Gênes|Palerme'),
+      'Espagne':L('Madrid|Barcelone|Valence|Séville|Malaga|Bilbao|Saragosse|Palma'),
+      'Portugal':L('Lisbonne|Porto|Braga|Coimbra|Faro'),
+      'Royaume-Uni':L('Londres|Manchester|Birmingham|Édimbourg|Glasgow|Liverpool|Leeds|Bristol|Cardiff'),
+      'Pays-Bas':L('Amsterdam|Rotterdam|La Haye|Utrecht|Eindhoven'),
+      'Irlande':L('Dublin|Cork|Galway|Limerick'),
+      'Autre pays':[]
+    };
+    var QX={
+      'Canada':{'Montréal':L('Ville-Marie|Vieux-Montréal|Centre-ville|Griffintown|Quartier latin|Le Plateau-Mont-Royal|Mile End|Rosemont–La Petite-Patrie|Villeray–Saint-Michel–Parc-Extension|Côte-des-Neiges–Notre-Dame-de-Grâce|Le Sud-Ouest|Verdun|Mercier–Hochelaga-Maisonneuve|Ahuntsic-Cartierville|Montréal-Nord|Saint-Léonard|Anjou|Rivière-des-Prairies–Pointe-aux-Trembles|Lachine|LaSalle|Outremont|Saint-Laurent|Pierrefonds-Roxboro|L’Île-Bizard–Sainte-Geneviève|Westmount'),
+        'Québec':L('La Cité-Limoilou|Vieux-Québec|Saint-Roch|Saint-Jean-Baptiste|Limoilou|Les Rivières|Sainte-Foy–Sillery–Cap-Rouge|Charlesbourg|Beauport|La Haute-Saint-Charles')},
+      'Belgique':{'Bruxelles':L('Bruxelles-Ville|Ixelles|Schaerbeek|Saint-Gilles|Anderlecht|Molenbeek-Saint-Jean|Etterbeek|Uccle|Forest|Woluwe-Saint-Lambert|Woluwe-Saint-Pierre|Saint-Josse-ten-Noode|Evere|Jette|Koekelberg|Laeken')},
+      'Sénégal':{'Dakar':L('Plateau|Médina|Almadies|Mermoz|Sacré-Cœur|Ouakam|Ngor|Yoff|Parcelles Assainies|Grand Yoff|Liberté|HLM|Fann|Point E|Sicap|Colobane|Hann|Grand Dakar|Biscuiterie')},
+      'Côte d’Ivoire':{'Abidjan':L('Cocody|Plateau|Marcory|Yopougon|Treichville|Koumassi|Abobo|Adjamé|Port-Bouët|Attécoubé|Bingerville|Riviera|Angré|Zone 4|Deux-Plateaux|Biétry|Anyama')},
+      'RD Congo':{'Kinshasa':L('Gombe|Limete|Ngaliema|Lemba|Kintambo|Masina|N’Djili|Bandalungwa|Kalamu|Lingwala|Barumbu|Kasa-Vubu|Matete|Ngiri-Ngiri|Selembao|Mont-Ngafula|Kimbanseke|Bumbu')},
+      'Cameroun':{'Douala':L('Akwa|Bonanjo|Bonapriso|Bali|Deido|New Bell|Bonamoussadi|Makepe|Logbessou|Kotto|Ndokoti'),'Yaoundé':L('Bastos|Mvog-Ada|Mokolo|Essos|Melen|Mendong|Biyem-Assi|Nlongkak|Emana|Ngoa-Ekellé|Briqueterie')},
+      'Maroc':{'Casablanca':L('Maarif|Anfa|Ain Diab|Gauthier|Bourgogne|Sidi Maârouf|Hay Hassani|Ain Sebaâ|Sbata|Derb Sultan'),'Rabat':L('Agdal|Hassan|Souissi|Océan|Yacoub El Mansour|Hay Riad')},
+      'La Réunion':{'Saint-Denis':L('Centre-ville|La Bretagne|Le Chaudron|Sainte-Clotilde|Bois-de-Nèfles|Saint-François|La Montagne|Moufia')}
+    };
+    var CTRY=['France','Canada','Belgique','Suisse','Luxembourg','Monaco','Sénégal','Côte d’Ivoire','Cameroun','RD Congo','Congo-Brazzaville','Gabon','Mali','Burkina Faso','Niger','Tchad','Togo','Bénin','Guinée','Burundi','Rwanda','Djibouti','Comores','Maurice','Seychelles','Maroc','Algérie','Tunisie','Mauritanie','Centrafrique','Haïti','La Réunion','Mayotte','Guadeloupe','Martinique','Guyane','Nouvelle-Calédonie','Polynésie française','Liban','Allemagne','Italie','Espagne','Portugal','Royaume-Uni','Pays-Bas','Irlande','Autre pays'];
+    var qFor=function(pays){return pays==='Madagascar'?MG:pays==='France'?FR:(QX[pays]||{})};
+    return {mg:{c:CITY_MG,q:MG},fr:{c:CITY_FR,q:FR},oth:OTH,ctry:CTRY,qFor:qFor};
+  })();
+function wireGeo(){
+  var gp=$("#gp"),gv=$("#gv"),gq=$("#gq"),dv=$("#dl-gv"),dq=$("#dl-gq");
+  function o(a){return a.map(function(x){return '<option value="'+x.replace(/"/g,"&quot;")+'">'}).join("")}
+  var list=GEO.ctry.filter(function(c){return c!=="Madagascar"}).concat(["Madagascar"]).sort(function(a,b){return a.localeCompare(b,"fr")});
+  gp.innerHTML='<option value="">Choisir…</option>'+list.map(function(c){return "<option>"+c+"</option>"}).join("");
+  gp.value=A.pays||"Madagascar";
+  function cities(){var p=gp.value;dv.innerHTML=o(p==="Madagascar"?GEO.mg.c:p==="France"?GEO.fr.c:(GEO.oth[p]||[]))}
+  function quarts(){var src=GEO.qFor(gp.value),v=gv.value.trim().toLowerCase().replace(/\s*\(.*$/,""),k=Object.keys(src).filter(function(x){return x.toLowerCase().replace(/\s*\(.*$/,"")===v||(v.length>2&&x.toLowerCase().indexOf(v)===0)})[0];dq.innerHTML=k?o(src[k]):""}
+  gp.onchange=function(){gv.value="";gq.value="";cities();quarts()};
+  gv.oninput=quarts;
+  var prev=A.ville||"";if(prev){var m=prev.split(", ");if(m[0]!=="(ville non précisée)")gv.value=m[0]}
+  gq.value=A.quartier||"";cities();quarts();
+}
+function render(){
+  progress();
+  var c=document.createElement("div");c.className="card"+(back?" back":"");
+  if(i<0){
+    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 3 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
+    stage.replaceChildren(c);$("#go").onclick=next;return;
+  }
+  if(i>=total){thanks(c);return}
+  var q=Q[i];
+  if(q.type=="price"){
+    c.innerHTML='<div class="tag">'+esc(CH[q.ch][0])+'</div><h2>'+esc(q.t)+'</h2><div class="price"><div class="amt"><span id="am">0</span><small>Ar / mois</small></div><div class="eur">soit environ '+(q.p/5000).toFixed(0)+' €</div></div><div class="rate">'+["Trop bas","Bonne affaire","Cher mais possible","Trop cher"].map(function(o,k){return '<button class="opt" style="--n:'+k+'" data-v="'+o+'">'+({"Trop bas":"Trop bas, je douterais","Bonne affaire":"Une bonne affaire","Cher mais possible":"Cher, mais possible","Trop cher":"Trop cher pour moi"})[o]+'</button>'}).join("")+'</div><div class="nav">'+(i>0?'<button class="btn ghost" id="bk">← Retour</button>':'')+'</div>';
+    stage.replaceChildren(c);countUp($("#am"),q.p);restore(q);wire(q);return;
+  }
+  var h='<div class="tag">'+esc(CH[q.ch][0])+'</div><h2>'+esc(q.t)+'</h2><p class="sub" style="'+(q.s?'':'margin:0 0 14px')+'">'+(q.s?esc(q.s):'')+'</p>';
+  var many=q.type=="many";
+  if(q.type=="one"||many){
+    var all=q.o.slice();if(q.other)all.push(q.other);
+    h+='<div class="opts'+(all.length<=4&&q.o.some(function(o){return o.length>28})?' one-col':'')+'">'+all.map(function(o,k){return '<button class="opt" style="--n:'+k+'" data-v="'+esc(o)+'"'+(q.other&&o==q.other?' data-other="1"':'')+'><span class="k">'+(k<9?k+1:"·")+'</span>'+esc(o)+'</button>'}).join("")+(q.other?'<div class="oth" id="oth"><input type="text" id="othin" placeholder="Précisez en quelques mots" autocomplete="off"></div>':'')+'</div>';
+  } else if(q.type=="scale"){
+    h+='<div class="scale">'+[1,2,3,4,5].map(function(n,k){return '<button class="opt" style="--n:'+k+'" data-v="'+n+'">'+n+'</button>'}).join("")+'</div><div class="lab"><span>'+esc(q.l[0])+'</span><span>'+esc(q.l[1])+'</span></div>';
+  } else if(q.type=="geo"){h+='<div class="geo"><label>Pays<select id="gp"></select></label><label>Ville<input type="text" id="gv" list="dl-gv" autocomplete="off" autocapitalize="words" placeholder="Commencez à écrire votre ville"><datalist id="dl-gv"></datalist></label><label>Quartier ou arrondissement (facultatif)<input type="text" id="gq" list="dl-gq" autocomplete="off" autocapitalize="words" placeholder="Votre quartier"><datalist id="dl-gq"></datalist></label></div>';
+  } else if(q.type=="text"){h+='<input type="text" id="in" placeholder="'+esc(q.ph||"")+'" autocomplete="off">';
+  } else if(q.type=="consent"){h+='<div class="opts one-col"><button class="opt" id="cons" style="--n:0"><span class="k"></span>J\'accepte que mes réponses servent à améliorer Agora</button></div>';}
+  var needBtn=many||q.type=="geo"||q.type=="text"||q.type=="consent"||q.other;
+  h+='<div class="err" id="err"></div><div class="nav">'+(needBtn?'<button class="btn" id="nx">'+(i==total-1?"Envoyer mes réponses":"Continuer")+'</button>':'')+(i>0?'<button class="btn ghost" id="bk">← Retour</button>':'')+(needBtn?'<span class="key">Entrée ↵</span>':'')+'</div>';
+  c.innerHTML=h;stage.replaceChildren(c);restore(q);wire(q);
+}
+function countUp(el,to){var t0=performance.now();(function f(n){var p=Math.min((n-t0)/700,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e/100)*100);if(p<1)requestAnimationFrame(f)})(t0)}
+function restore(q){
+  var v=A[q.id];if(v==null)return;
+  if(q.type=="ar"){return}
+  if(q.type=="consent"){$("#cons").classList.add("on");$("#cons .k").textContent="✓";return}
+  if(q.type=="text"){$("#in").value=v;return}
+  var arr=[].concat(v);
+  document.querySelectorAll(".opt[data-v]").forEach(function(b){if(arr.indexOf(b.dataset.v)>-1)b.classList.add("on")});
+  if(q.other){var ex=arr.filter(function(x){return (q.o.indexOf(x)<0)&&String(x).indexOf("Autre : ")==0});if(ex.length){document.querySelector("[data-other]").classList.add("on");$("#oth").classList.add("show");$("#othin").value=ex[0].replace("Autre : ","")}}
+}
+function ripple(b,e){var r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rip";var d=Math.max(r.width,r.height)/5;s.style.width=s.style.height=d+"px";s.style.left=((e&&e.clientX?e.clientX-r.left:r.width/2)-d/2)+"px";s.style.top=((e&&e.clientY?e.clientY-r.top:r.height/2)-d/2)+"px";b.appendChild(s);setTimeout(function(){s.remove()},650)}
+function wire(q){
+  if($("#nx"))$("#nx").onclick=next;if($("#bk"))$("#bk").onclick=prev;
+  var many=q.type=="many";
+  document.querySelectorAll(".opt[data-v]").forEach(function(b){
+    b.onclick=function(e){
+      if(busy)return;ripple(b,e);
+      var isOther=b.hasAttribute("data-other");
+      if(many){
+        var on=b.classList.contains("on");
+        if(!on&&q.max&&document.querySelectorAll(".opt.on").length>=q.max){var er=$("#err");er.textContent=q.max+" choix maximum : retirez-en un d'abord.";return}
+        b.classList.toggle("on");$("#err").textContent="";
+        if(isOther){$("#oth").classList.toggle("show",b.classList.contains("on"));if(b.classList.contains("on"))$("#othin").focus({preventScroll:true})}
+      } else {
+        document.querySelectorAll(".opt.on").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$("#err")&&($("#err").textContent="");
+        if(isOther){$("#oth").classList.add("show");$("#othin").focus({preventScroll:true});return}
+        if($("#oth"))$("#oth").classList.remove("show");
+        busy=true;setTimeout(function(){busy=false;next()},420);
+      }
+    };
+  });
+  if(q.type=="consent")$("#cons").onclick=function(e){ripple(this,e);this.classList.toggle("on");$("#cons .k").textContent=this.classList.contains("on")?"✓":""};
+  if(q.type=="geo")wireGeo();
+  var inp=$("#in");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},500);
+}
+function read(q){
+  if(q.type=="price"||q.type=="scale"||q.type=="one"){var b=document.querySelector(".opt.on");if(!b)return null;if(b.hasAttribute("data-other")){var t=$("#othin").value.trim();return t?"Autre : "+t:null}return b.dataset.v}
+  if(q.type=="many"){var r=[].map.call(document.querySelectorAll(".opt.on"),function(x){return x.hasAttribute("data-other")?($("#othin").value.trim()?"Autre : "+$("#othin").value.trim():null):x.dataset.v}).filter(Boolean);return r.length?r:null}
+  if(q.type=="consent")return $("#cons").classList.contains("on")?"Oui":null;
+  if(q.type=="geo"){var p=$("#gp").value;if(!p)return null;A.pays=p;A.quartier=$("#gq").value.trim();return ($("#gv").value.trim()||"(ville non précisée)")+", "+p}
+  var e=$("#in");return e&&e.value.trim()?e.value.trim():null;
+}
+function chapterIntro(ci,cb){
+  var c=document.createElement("div");c.className="chap";
+  c.innerHTML='<div class="num">'+String(ci+1).padStart(2,"0")+'</div><h2>'+esc(CH[ci][0])+'</h2><p>'+esc(CH[ci][1])+'</p>';
+  stage.replaceChildren(c);var done=false;function go(){if(done)return;done=true;document.removeEventListener("click",go);cb()}
+  setTimeout(go,1500);setTimeout(function(){document.addEventListener("click",go)},300);
+}
+function next(){
+  if(busy&&i>=0)return;
+  if(i>=0&&i<total){
+    var q=Q[i],v=read(q);
+    if(v==null){if(!q.opt){$("#err")&&($("#err").textContent=q.type=="consent"?"Cochez la case pour envoyer.":"Choisissez une réponse pour continuer.");return}}
+    else A[q.id]=v;
+    if(i==total-1)send();
+  }
+  var from=i>=0&&i<total?Q[i].ch:-1;
+  back=false;i++;
+  if(i<total&&Q[i].ch!=from){var ci=Q[i].ch;chapterIntro(ci,render);progress()}else render();
+}
+function prev(){if(busy)return;var q=Q[i],v=read(q);if(v!=null)A[q.id]=v;back=true;i--;render()}
+function send(){
+  var payload=Object.assign({date:new Date().toISOString()},A);
+  Object.keys(payload).forEach(function(k){if(Array.isArray(payload[k]))payload[k]=payload[k].join(" | ")});
+  try{var s=JSON.parse(localStorage.getItem("agora_q")||"[]");s.push(payload);localStorage.setItem("agora_q",JSON.stringify(s))}catch(e){}
+  if(!ENDPOINT){console.log("DEMO (aucun ENDPOINT) :",payload);return}
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(){try{localStorage.removeItem("agora_q")}catch(e){}}).catch(function(){});
+}
+function thanks(c){
+  progress();$("#count").textContent="";
+  c.className="card thanks";
+  c.innerHTML='<svg class="check" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><path d="M36 62l16 16 32-36"/></svg><h1>'+"Merci !".split("").map(function(l,k){return "<span style='animation-delay:"+(600+k*110)+"ms'>"+(l==" "?"&nbsp;":l)+"</span>"}).join("")+'</h1><p class="sub">Vos réponses sont envoyées. Chaque avis décide de ce qu\'Agora devient. Si vous avez demandé à tester, je vous contacte très bientôt.</p><div class="endvid"><div class="tag">Revoir la présentation</div><div class="vid"><video id="vd2" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div></div><div class="nav"><button class="btn" id="share">Partager Agora à un ami</button><button class="btn ghost" id="again">Remplir pour quelqu\'un d\'autre</button></div>';
+  stage.replaceChildren(c);confetti();
+  $("#again").onclick=function(){A={};i=-1;render()};
+  $("#share").onclick=function(){var d={title:"Agora by Stephen",text:"Donne ton avis sur Agora, la plateforme pour apprendre à parler en public.",url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){$("#share").textContent="Lien copié ✓"}).catch(function(){})}};
+}
+/* clavier */
+document.addEventListener("keydown",function(e){
+  var tag=document.activeElement.tagName;
+  if(e.key=="Enter"&&!e.shiftKey){if(i<0||i>=total)return;var nx=$("#nx");if(i>=0&&nx&&!nx.disabled){e.preventDefault();next()}}
+  else if(i>=0&&i<total&&tag!="INPUT"){var n=parseInt(e.key,10);if(n>0){var b=document.querySelectorAll(".opt[data-v]")[n-1];if(b)b.click()}}
+  if(i<0&&e.key=="Enter"&&tag!="VIDEO"){next()}
+});
+/* fond : poussière dorée + projecteur qui suit le doigt ou la souris */
+var bg=$("#bg"),bx=bg.getContext("2d"),P=[],W,H;
+function sz(){W=bg.width=innerWidth;H=bg.height=innerHeight}
+sz();addEventListener("resize",sz);
+for(var k=0;k<55;k++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.00018+.00006,a:Math.random()*.5+.15,p:Math.random()*6});
+(function loop(t){bx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v*16;if(p.y<-.02){p.y=1.02;p.x=Math.random()}var x=p.x*W+Math.sin(t/2200+p.p)*14,y=p.y*H;bx.beginPath();bx.fillStyle="rgba(232,195,90,"+(p.a*(.6+.4*Math.sin(t/900+p.p)))+")";bx.arc(x,y,p.r,0,6.3);bx.fill()});requestAnimationFrame(loop)})(0);
+function mv(e){var t=e.touches?e.touches[0]:e;$("#spot").style.left=t.clientX+"px";$("#spot").style.top=t.clientY+"px"}
+addEventListener("pointermove",mv);addEventListener("touchmove",mv,{passive:true});
+/* confettis */
+function confetti(){
+  var cv=$("#fx"),cx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  var cols=["#E8C35A","#D2482C","#A8301C","#F4F1EE","#ffd98a"],n=170,a=[];
+  for(var k=0;k<n;k++)a.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,g:.3+Math.random()*.15,s:Math.random()*8+4,c:cols[k%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:1});
+  (function f(){cx.clearRect(0,0,cv.width,cv.height);var alive=0;a.forEach(function(p){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life-=.0045;if(p.life>0&&p.y<cv.height+20){alive++;cx.save();cx.globalAlpha=Math.max(p.life,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}});if(alive)requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height)})();
+}
+
+/* ---- décor : colonnes, bandeau, panneau latéral ---- */
+(function(){
+ var IC={
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  mic:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  off:'<path d="M1 1l22 22"/><path d="M16.7 11.1A11 11 0 0 1 19 12.6M5 12.6a11 11 0 0 1 5.2-2.4M10.7 5.1A16 16 0 0 1 22.6 9M1.4 9a16 16 0 0 1 4.7-2.9M8.5 16.1a6 6 0 0 1 7 0M12 20h.01"/>',
+  award:'<circle cx="12" cy="8" r="7"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>'
+ };
+ var F=[["book","Cours par niveaux","Des leçons structurées, de vrais exemples, un test à chaque étape."],["mic","Agora Studio","Des exercices de voix et de parole sur votre téléphone."],["eye","Analyse des gestes","La caméra regarde vos mains et votre présence."],["off","Hors ligne","Entraînez-vous sans internet, tout se synchronise ensuite."],["award","Certificats","Un test chronométré, 90 % pour valider chaque niveau."],["users","Défis et communauté","Défiez d'autres membres, de ville en ville, de pays en pays."],["chat","Coaching individuel","Un coach pour votre cas précis."]];
+ function svg(n){return '<svg viewBox="0 0 24 24">'+IC[n]+'</svg>'}
+ document.getElementById("rib").innerHTML=F.concat(F).map(function(f){return '<span>'+svg(f[0])+f[1]+'</span>'}).join("");
+ var st=document.getElementById("stack"),dt=document.getElementById("dots");
+ st.innerHTML=F.map(function(f){return '<div class="fc"><div class="ic">'+svg(f[0])+'</div><div><b>'+f[1]+'</b><small>'+f[2]+'</small></div></div>'}).join("");
+ dt.innerHTML=F.map(function(){return '<i></i>'}).join("");
+ var cs=st.children,ds=dt.children,k=0;
+ function show(){for(var j=0;j<cs.length;j++){cs[j].className="fc"+(j==k?" on":(j<k?" pre":""));ds[j].className=j==k?"on":""}k=(k+1)%cs.length}
+ show();setInterval(show,3200);
+ var eq=document.getElementById("eq");for(var b=0;b<34;b++){var e=document.createElement("i");e.style.setProperty("--d",(Math.random()*1.1).toFixed(2));eq.appendChild(e)}
+ /* colonnes grecques */
+ var n=9,h='<svg viewBox="0 0 900 220" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#E8C35A" stroke-width="1.2" stroke-opacity=".5">';
+ h+='<path d="M0 40 L450 8 L900 40" /><path d="M0 52 H900"/>';
+ for(var c=0;c<n;c++){var x=50+c*100;h+='<path d="M'+(x-22)+' 62 H'+(x+22)+'"/><path d="M'+(x-16)+' 62 V206 M'+(x+16)+' 62 V206 M'+(x-8)+' 62 V206 M'+(x+8)+' 62 V206" stroke-opacity=".28"/><path d="M'+(x-22)+' 206 H'+(x+22)+'"/>'}
+ h+='<path d="M0 214 H900"/></svg>';
+ document.getElementById("pill").innerHTML=h;
+})();
+render();
+</script>
+</body>
+</html>
