@@ -337,7 +337,7 @@ function wireGeo(){
   var list=GEO.ctry.filter(function(c){return c!=="Madagascar"}).concat(["Madagascar"]).sort(function(a,b){return a.localeCompare(b,"fr")});
   gp.innerHTML='<option value="">Choisir…</option>'+list.map(function(c){return "<option>"+c+"</option>"}).join("");
   gp.value=A.pays||"Madagascar";
-  function cities(){var p=gp.value;dv.innerHTML=o(p==="Madagascar"?GEO.mg.c:p==="France"?GEO.fr.c:(GEO.oth[p]||[]))}
+  function cities(){var p=gp.value;dv.innerHTML=o((p==="Madagascar"?GEO.mg.c:p==="France"?GEO.fr.c:(GEO.oth[p]||[])).slice().sort(function(a,b){return a.localeCompare(b,"fr",{sensitivity:"base"})}))}
   function quarts(){var src=GEO.qFor(gp.value),v=gv.value.trim().toLowerCase().replace(/\s*\(.*$/,""),k=Object.keys(src).filter(function(x){return x.toLowerCase().replace(/\s*\(.*$/,"")===v||(v.length>2&&x.toLowerCase().indexOf(v)===0)})[0];dq.innerHTML=k?o(src[k]):""}
   gp.onchange=function(){gv.value="";gq.value="";cities();quarts()};
   gv.oninput=quarts;
