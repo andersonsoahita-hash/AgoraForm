@@ -419,8 +419,11 @@ function chapterIntro(ci,cb){
   stage.replaceChildren(c);var done=false;function go(){if(done)return;done=true;document.removeEventListener("click",go);cb()}
   setTimeout(go,1500);setTimeout(function(){document.addEventListener("click",go)},300);
 }
+var SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+function ping(){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({evt:"start",sid:SID,date:new Date().toISOString()})}).catch(function(){})}catch(e){}}
 function next(){
   if(busy&&i>=0)return;
+  if(i<0)ping();
   if(i>=0&&i<total){
     var q=Q[i],v=read(q);
     if(v==null){if(!q.opt){$("#err")&&($("#err").textContent=q.type=="consent"?"Cochez la case pour envoyer.":"Choisissez une réponse pour continuer.");return}}
@@ -433,7 +436,7 @@ function next(){
 }
 function prev(){if(busy)return;var q=Q[i],v=read(q);if(v!=null)A[q.id]=v;back=true;i--;render()}
 function send(){
-  var payload=Object.assign({date:new Date().toISOString()},A);
+  var payload=Object.assign({date:new Date().toISOString(),sid:SID},A);
   Object.keys(payload).forEach(function(k){if(Array.isArray(payload[k]))payload[k]=payload[k].join(" | ")});
   try{var s=JSON.parse(localStorage.getItem("agora_q")||"[]");s.push(payload);localStorage.setItem("agora_q",JSON.stringify(s))}catch(e){}
   if(!ENDPOINT){console.log("DEMO (aucun ENDPOINT) :",payload);return}
