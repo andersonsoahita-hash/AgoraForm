@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agora by Stephen · Votre avis</title>
-<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 3 minutes.">
+<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 4 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agora by Stephen">
 <meta property="og:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (3 min).">
-<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=5">
+<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (4 min).">
+<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://andersonsoahita-hash.github.io/AgoraForm/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=5">
+<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=6">
 <meta name="theme-color" content="#0B0807">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -78,8 +78,9 @@ h2{font-size:clamp(25px,5vw,36px);margin-bottom:8px}
 .lab{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:12px}
 .oth{margin-top:10px;grid-column:1/-1;display:none}
 .oth.show{display:block;animation:rise .35s forwards}
-input[type=text]{width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;padding:15px 16px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=text],input[type=tel],input[type=email]{width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;padding:15px 16px;outline:none;transition:border-color .15s,box-shadow .15s}
 textarea{width:100%;resize:vertical;min-height:110px;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;font-size:16px;line-height:1.5;padding:15px 16px;outline:none}
+.idn{display:grid;gap:12px}.idn label{display:grid;gap:6px;font-size:13px;color:var(--mute)}.idn input{font-size:16px}
 input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,195,90,.12)}
 .price{text-align:center;padding:8px 0 4px}
 .amt{font-family:Fraunces,serif;font-weight:800;font-size:clamp(54px,14vw,96px);line-height:1;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
@@ -200,39 +201,45 @@ var CH = [
  ["Parler en public","Votre rapport à la prise de parole"],
  ["Vos vrais freins","Ce qui vous bloque, avec vos mots"],
  ["Votre parcours","Ce que vous avez déjà essayé"],
- ["Votre quotidien","Comment vous vous entraîneriez"],
  ["Vos attentes","Ce qui compte pour vous"],
  ["Le juste prix","Pas de bonne réponse : dites ce que vous ressentez"],
  ["Le coaching","Un accompagnement personnel, selon votre cas"],
  ["La suite","Presque fini"]
 ];
 var Q = [
+  {ch:0,id:"ident",t:"Faisons connaissance",s:"Pour pouvoir vous recontacter. Seul le nom est obligatoire.",type:"ident"},
+ {ch:0,id:"consent",t:"Avant de commencer",s:"Vos réponses restent confidentielles.",type:"consent"},
+ {ch:0,id:"genre",t:"Vous êtes…",type:"one",o:["Une femme","Un homme","Je préfère ne pas préciser"]},
  {ch:0,id:"age",t:"Quelle est votre tranche d'âge ?",type:"one",o:["Moins de 18 ans","18-24 ans","25-34 ans","35-44 ans","45 ans et plus"]},
  {ch:0,id:"ville",t:"Où vivez-vous ?",s:"Cela nous aide à savoir où lancer Agora en premier. Seul le pays est obligatoire.",type:"geo"},
  {ch:0,id:"situation",t:"Quelle est votre situation ?",type:"one",other:"Autre…",o:["Étudiant(e)","Salarié(e)","Entrepreneur / indépendant(e)","En recherche d'emploi"]},
+ {ch:0,id:"secteur",t:"Dans quel domaine travaillez-vous ou étudiez-vous ?",type:"one",other:"Autre…",o:["Éducation, formation","Commerce, vente","Numérique, informatique","Santé","Droit, administration","Banque, finance, gestion","Tourisme, hôtellerie, restauration","Industrie, BTP","Communication, médias, art"]},
  {ch:1,id:"aisance",t:"Devant plusieurs personnes, vous êtes…",type:"scale",l:["Pas du tout à l'aise","Très à l'aise"]},
  {ch:1,id:"difficulte",t:"Votre plus grande difficulté ?",s:"2 réponses maximum.",type:"many",max:2,o:["Peur du jugement","Trac, voix qui tremble","Trous de mémoire","Manque de structure","Je parle trop vite","Gestes et regard","Improviser","Convaincre","Parler en français","Parler en anglais","Rien de précis"]},
+ {ch:1,id:"com_1",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
  {ch:2,id:"s_regard",t:"J'ai peur du regard et du jugement des autres quand je dois parler.",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
  {ch:2,id:"s_tais",t:"Il m'est déjà arrivé de me taire alors que j'avais quelque chose à dire.",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
  {ch:2,id:"s_perdu",t:"Ma difficulté à parler m'a déjà fait perdre une occasion (note, emploi, vente, idée).",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
  {ch:2,id:"s_seul",t:"Seul(e), je n'arrive pas à m'entraîner : j'ai besoin d'être guidé(e).",s:"Votre degré d'accord, de 1 à 5.",type:"scale",l:["Pas du tout d'accord","Tout à fait d'accord"]},
  {ch:2,id:"obstacle",t:"Qu'est-ce qui vous empêche le plus de vous entraîner ?",s:"2 réponses maximum.",type:"many",max:2,o:["Je n'ai pas le temps","Personne pour m'écouter et me corriger","Je n'aime pas me voir ou m'entendre","Je ne sais pas quoi travailler","Je manque de motivation seul(e)","Rien de particulier"]},
+ {ch:2,id:"com_2",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
  {ch:3,id:"formation",t:"Avez-vous déjà suivi une formation en prise de parole ?",type:"one",o:["Oui, en présentiel","Oui, en ligne","Seulement des vidéos gratuites","Non, jamais"]},
  {ch:3,id:"manque",t:"Qu'est-ce qui vous a manqué ?",s:"2 réponses maximum.",type:"many",max:2,o:["Trop théorique","Pas assez de pratique","Pas de suivi personnel","Trop cher","Pas de certificat","Horaires impossibles","Pas adapté à Madagascar","Rien à redire"]},
+ {ch:3,id:"com_3",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
  {ch:4,id:"connexion",t:"Votre connexion internet ?",type:"one",o:["Bonne, presque toujours","Moyenne","Souvent coupée ou lente"]},
- {ch:5,id:"utile",t:"Ce qui vous serait le plus utile ?",s:"3 réponses maximum.",type:"many",max:3,o:["Des cours par niveaux","Exercices sur mon téléphone","S'entraîner sans internet","Analyse de mes gestes (caméra)","Teleprompter pour mes discours","Tests et certificats","Défis entre membres","Coaching individuel","Communauté et rencontres","Devenir formateur"]},
- {ch:5,id:"frein",t:"Qu'est-ce qui pourrait vous faire hésiter ?",s:"2 réponses maximum.",type:"many",max:2,o:["Le prix","Je ne sais pas si ça marche","Manque de temps","Pas de connexion régulière","Je préfère le présentiel","Je ne connais pas Agora","Je ne vois pas de frein"]},
- {ch:6,id:"budget",t:"Pour tout ce qu'Agora vous apporterait (cours, exercices, analyse de vos gestes, certificats, communauté), combien seriez-vous prêt à payer par mois ?",s:"Un seul choix : celui qui vous semble juste.",type:"one",o:["Moins de 20 000 Ar","20 000 à 35 000 Ar","35 000 à 45 000 Ar","45 000 à 60 000 Ar","60 000 à 80 000 Ar","80 000 à 120 000 Ar","Plus de 120 000 Ar"]},
- {ch:6,id:"p_30000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:30000},
- {ch:6,id:"p_45000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:45000},
- {ch:6,id:"p_60000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:60000},
- {ch:6,id:"p_100000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:100000},
- {ch:6,id:"moyen",t:"Comment préférez-vous payer ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Mvola","Orange Money","Airtel Money","Carte bancaire","Virement"]},
- {ch:7,id:"coach_interet",t:"Un coaching individuel, ça vous intéresse ?",type:"one",o:["Oui, régulièrement","Oui, avant un événement précis","Peut-être plus tard","Non, pas pour moi"]},
- {ch:7,id:"coach_prix",t:"Pour une séance d'une heure entièrement dédiée à votre cas, quel budget maximum ?",type:"one",o:["Moins de 30 000 Ar","30 000 à 60 000 Ar","60 000 à 100 000 Ar","100 000 à 150 000 Ar","150 000 à 250 000 Ar","Plus de 250 000 Ar"]},
- {ch:8,id:"tester",t:"Voulez-vous tester Agora en avant-première ?",type:"one",o:["Oui, avec plaisir","Peut-être","Non, merci"]},
- {ch:8,id:"contact",t:"Votre WhatsApp ou e-mail pour recevoir l'accès",s:"Facultatif.",type:"text",opt:true,ph:"034 00 000 00 ou nom@mail.com"},
- {ch:8,id:"consent",t:"Dernière étape",s:"Un clic et c'est envoyé.",type:"consent"}
+ {ch:4,id:"utile",t:"Ce qui vous serait le plus utile ?",s:"3 réponses maximum.",type:"many",max:3,o:["Des cours par niveaux","Exercices sur mon téléphone","S'entraîner sans internet","Analyse de mes gestes (caméra)","Teleprompter pour mes discours","Tests et certificats","Défis entre membres","Coaching individuel","Communauté et rencontres","Devenir formateur"]},
+ {ch:4,id:"frein",t:"Qu'est-ce qui pourrait vous faire hésiter ?",s:"2 réponses maximum.",type:"many",max:2,o:["Le prix","Je ne sais pas si ça marche","Manque de temps","Pas de connexion régulière","Je préfère le présentiel","Je ne connais pas Agora","Je ne vois pas de frein"]},
+ {ch:4,id:"com_4",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
+ {ch:5,id:"budget",t:"Pour tout ce qu'Agora vous apporterait (cours, exercices, analyse de vos gestes, certificats, communauté), combien seriez-vous prêt à payer par mois ?",s:"Un seul choix : celui qui vous semble juste.",type:"one",o:["Moins de 20 000 Ar","20 000 à 35 000 Ar","35 000 à 45 000 Ar","45 000 à 60 000 Ar","60 000 à 80 000 Ar","80 000 à 120 000 Ar","Plus de 120 000 Ar"]},
+ {ch:5,id:"p_30000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:30000},
+ {ch:5,id:"p_45000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:45000},
+ {ch:5,id:"p_60000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:60000},
+ {ch:5,id:"p_100000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:100000},
+ {ch:5,id:"com_5",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
+ {ch:6,id:"coach_interet",t:"Un coaching individuel, ça vous intéresse ?",type:"one",o:["Oui, régulièrement","Oui, avant un événement précis","Peut-être plus tard","Non, pas pour moi"]},
+ {ch:6,id:"coach_prix",t:"Pour une séance d'une heure entièrement dédiée à votre cas, quel budget maximum ?",type:"one",o:["Moins de 30 000 Ar","30 000 à 60 000 Ar","60 000 à 100 000 Ar","100 000 à 150 000 Ar","150 000 à 250 000 Ar","Plus de 250 000 Ar"]},
+ {ch:6,id:"com_6",t:"Un mot de plus sur cette partie ?",s:"Facultatif : vous pouvez passer.",type:"long",opt:true,ph:"Votre commentaire…"},
+ {ch:7,id:"tester",t:"Voulez-vous tester Agora en avant-première ?",type:"one",o:["Oui, avec plaisir","Peut-être","Non, merci"]},
 ];
 /* ordre aléatoire des prix : évite d'influencer les réponses */
 (function(){var a=Q.filter(function(q){return q.type=="price"}),f=Q.findIndex(function(q){return q.type=="price"});
@@ -414,7 +421,7 @@ function render(){
   progress();
   var c=document.createElement("div");c.className="card"+(back?" back":"");
   if(i<0){
-    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 3 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
+    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 4 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
     stage.replaceChildren(c);vidFS($("#vd"));$("#go").onclick=next;return;
   }
   if(i>=total){thanks(c);return}
@@ -431,10 +438,11 @@ function render(){
   } else if(q.type=="scale"){
     h+='<div class="scale">'+[1,2,3,4,5].map(function(n,k){return '<button class="opt" style="--n:'+k+'" data-v="'+n+'">'+n+'</button>'}).join("")+'</div><div class="lab"><span>'+esc(q.l[0])+'</span><span>'+esc(q.l[1])+'</span></div>';
   } else if(q.type=="geo"){h+='<div class="geo"><label>Pays<select id="gp"></select></label><label>Ville<span class="cb"><input type="text" id="gv" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez votre ville"></span></label><label>Quartier ou commune (facultatif)<span class="cb"><input type="text" id="gq" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez"></span></label></div>';
+  } else if(q.type=="ident"){h+='<div class="idn"><label>Nom et prénom<input type="text" id="inA" autocomplete="name" autocapitalize="words" placeholder="Ex. Rakoto Jean"></label><label>WhatsApp (facultatif)<input type="tel" id="inB" autocomplete="tel" inputmode="tel" placeholder="034 00 000 00"></label><label>E-mail (facultatif)<input type="email" id="inC" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="nom@mail.com"></label></div>';
   } else if(q.type=="long"){h+='<textarea id="in" rows="4" maxlength="600" placeholder="'+esc(q.ph||"")+'"></textarea>';
   } else if(q.type=="text"){h+='<input type="text" id="in" placeholder="'+esc(q.ph||"")+'" autocomplete="off">';
-  } else if(q.type=="consent"){h+='<div class="opts one-col"><button class="opt" id="cons" style="--n:0"><span class="k"></span>J\'accepte que mes réponses servent à améliorer Agora</button></div>';}
-  var needBtn=many||q.type=="geo"||q.type=="text"||q.type=="long"||q.type=="consent"||q.other;
+  } else if(q.type=="consent"){h+='<div class="opts one-col"><button class="opt" id="cons" style="--n:0"><span class="k"></span>J\'accepte d\'être recontacté(e) et que mes réponses servent à améliorer Agora</button></div>';}
+  var needBtn=many||q.type=="geo"||q.type=="text"||q.type=="long"||q.type=="ident"||q.type=="consent"||q.other;
   h+='<div class="err" id="err"></div><div class="nav">'+(needBtn?'<button class="btn" id="nx">'+(i==total-1?"Envoyer mes réponses":"Continuer")+'</button>':'')+(i>0?'<button class="btn ghost" id="bk">← Retour</button>':'')+(needBtn?'<span class="key">Entrée ↵</span>':'')+'</div>';
   c.innerHTML=h;stage.replaceChildren(c);restore(q);wire(q);
 }
@@ -442,6 +450,7 @@ function countUp(el,to){var t0=performance.now();(function f(n){var p=Math.min((
 function restore(q){
   var v=A[q.id];if(v==null)return;
   if(q.type=="ar"){return}
+  if(q.type=="ident"){$("#inA").value=A.nom||"";$("#inB").value=A.whatsapp||"";$("#inC").value=A.email||"";return}
   if(q.type=="consent"){$("#cons").classList.add("on");$("#cons .k").textContent="✓";return}
   if(q.type=="text"||q.type=="long"){$("#in").value=v;return}
   var arr=[].concat(v);
@@ -471,11 +480,12 @@ function wire(q){
   });
   if(q.type=="consent")$("#cons").onclick=function(e){ripple(this,e);this.classList.toggle("on");$("#cons .k").textContent=this.classList.contains("on")?"✓":""};
   if(q.type=="geo")wireGeo();
-  var inp=$("#in");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},500);
+  var inp=$("#in")||$("#inA");if(inp)setTimeout(function(){inp.focus({preventScroll:true})},500);
 }
 function read(q){
   if(q.type=="price"||q.type=="scale"||q.type=="one"){var b=document.querySelector(".opt.on");if(!b)return null;if(b.hasAttribute("data-other")){var t=$("#othin").value.trim();return t?"Autre : "+t:null}return b.dataset.v}
   if(q.type=="many"){var r=[].map.call(document.querySelectorAll(".opt.on"),function(x){return x.hasAttribute("data-other")?($("#othin").value.trim()?"Autre : "+$("#othin").value.trim():null):x.dataset.v}).filter(Boolean);return r.length?r:null}
+  if(q.type=="ident"){var nm=$("#inA").value.trim(),wa=$("#inB").value.trim(),em=$("#inC").value.trim();window.identErr="Indiquez votre nom et prénom pour continuer.";if(!nm)return null;if(em&&!/^\S+@\S+\.\S+$/.test(em)){window.identErr="Cette adresse e-mail semble incorrecte.";return null}A.nom=nm;A.whatsapp=wa;A.email=em;return nm}
   if(q.type=="consent")return $("#cons").classList.contains("on")?"Oui":null;
   if(q.type=="geo"){var p=$("#gp").value;if(!p)return null;A.pays=p;A.quartier=$("#gq").value.trim();return ($("#gv").value.trim()||"(ville non précisée)")+", "+p}
   var e=$("#in");return e&&e.value.trim()?e.value.trim():null;
@@ -493,17 +503,24 @@ function next(){
   if(i<0)ping();
   if(i>=0&&i<total){
     var q=Q[i],v=read(q);
-    if(v==null){if(!q.opt){$("#err")&&($("#err").textContent=q.type=="consent"?"Cochez la case pour envoyer.":"Choisissez une réponse pour continuer.");return}}
+    if(v==null){if(!q.opt){$("#err")&&($("#err").textContent=q.type=="consent"?"Cochez la case pour continuer.":q.type=="ident"?window.identErr:"Choisissez une réponse pour continuer.");return}}
     else A[q.id]=v;
-    if(i==total-1)send();
+    if(i==total-1)send();else sync(false);
   }
   var from=i>=0&&i<total?Q[i].ch:-1;
   back=false;i++;
   if(i<total&&Q[i].ch!=from){var ci=Q[i].ch;chapterIntro(ci,render);progress()}else render();
 }
 function prev(){if(busy)return;var q=Q[i],v=read(q);if(v!=null)A[q.id]=v;back=true;i--;render()}
+var T0=new Date().toISOString();
+function sync(fin){
+  if(!ENDPOINT||!A.consent)return;
+  var p=Object.assign({date:T0,sid:SID,etape:i+1,total:total,der:Q[i].id,termine:fin?"oui":""},A);
+  Object.keys(p).forEach(function(k){if(Array.isArray(p[k]))p[k]=p[k].join(" | ")});
+  try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).catch(function(){})}catch(e){}
+}
 function send(){
-  var payload=Object.assign({date:new Date().toISOString(),sid:SID},A);
+  var payload=Object.assign({date:T0,sid:SID,etape:total,total:total,der:Q[total-1].id,termine:"oui"},A);
   Object.keys(payload).forEach(function(k){if(Array.isArray(payload[k]))payload[k]=payload[k].join(" | ")});
   try{var s=JSON.parse(localStorage.getItem("agora_q")||"[]");s.push(payload);localStorage.setItem("agora_q",JSON.stringify(s))}catch(e){}
   if(!ENDPOINT){console.log("DEMO (aucun ENDPOINT) :",payload);return}
