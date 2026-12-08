@@ -87,10 +87,12 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,195,90,.12)}
 .rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:560px){.rate{grid-template-columns:1fr}}
 .rate .opt{justify-content:center;font-weight:700;padding:19px 12px;text-align:center}
-.rate .opt[data-v="Trop bas"]:hover,.rate .opt.on[data-v="Trop bas"]{border-color:#8fb4ff}
+.rate .opt[data-v^="Trop bas"]:hover,.rate .opt.on[data-v^="Trop bas"]{border-color:#8fb4ff}
 .rate .opt[data-v="Bonne affaire"]:hover,.rate .opt.on[data-v="Bonne affaire"]{border-color:var(--good)}
-.rate .opt[data-v="Cher mais possible"]:hover,.rate .opt.on[data-v="Cher mais possible"]{border-color:var(--gold)}
+.rate .opt[data-v="Raisonnable, je paierais"]:hover,.rate .opt.on[data-v="Raisonnable, je paierais"]{border-color:#b6e36f}
+.rate .opt[data-v^="Raisonnable, mais"]:hover,.rate .opt.on[data-v^="Raisonnable, mais"]{border-color:var(--gold)}
 .rate .opt[data-v="Trop cher"]:hover,.rate .opt.on[data-v="Trop cher"]{border-color:var(--bad)}
+.rate .opt:last-child{grid-column:1/-1}
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1.3em}
 .nav{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .btn{border:0;border-radius:999px;padding:15px 30px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;transition:transform .18s,box-shadow .18s,opacity .2s;box-shadow:0 10px 28px rgba(168,48,28,.45);position:relative;overflow:hidden}
@@ -217,9 +219,11 @@ var Q = [
  {ch:3,id:"temps",t:"Combien de temps par jour pourriez-vous y consacrer ?",type:"one",o:["5 à 10 minutes","10 à 20 minutes","20 à 40 minutes","Plus de 40 minutes"]},
  {ch:4,id:"utile",t:"Ce qui vous serait le plus utile ?",s:"3 réponses maximum.",type:"many",max:3,o:["Des cours par niveaux","Exercices sur mon téléphone","S'entraîner sans internet","Analyse de mes gestes (caméra)","Teleprompter pour mes discours","Tests et certificats","Défis entre membres","Coaching individuel","Communauté et rencontres","Devenir formateur"]},
  {ch:4,id:"frein",t:"Qu'est-ce qui pourrait vous faire hésiter ?",s:"2 réponses maximum.",type:"many",max:2,o:["Le prix","Je ne sais pas si ça marche","Manque de temps","Pas de connexion régulière","Je préfère le présentiel","Je ne connais pas Agora","Je ne vois pas de frein"]},
- {ch:5,id:"p_20000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:20000},
+ {ch:5,id:"budget",t:"Pour tout ce qu'Agora vous apporterait (cours, exercices, analyse de vos gestes, certificats, communauté), combien seriez-vous prêt à payer par mois ?",s:"Un seul choix : celui qui vous semble juste.",type:"one",o:["Moins de 20 000 Ar","20 000 à 35 000 Ar","35 000 à 45 000 Ar","45 000 à 60 000 Ar","60 000 à 80 000 Ar","80 000 à 120 000 Ar","Plus de 120 000 Ar"]},
+ {ch:5,id:"p_30000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:30000},
  {ch:5,id:"p_45000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:45000},
- {ch:5,id:"p_80000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:80000},
+ {ch:5,id:"p_60000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:60000},
+ {ch:5,id:"p_100000",t:"Un mois d'Agora : cours, exercices et communauté. À ce prix, c'est…",type:"price",p:100000},
  {ch:5,id:"forme",t:"Quelle forme de paiement vous convient ?",type:"one",o:["Abonnement mensuel","Abonnement annuel, 2 mois offerts","Un parcours complet avec certificat, en une fois","Séance de coaching à l'unité"]},
  {ch:5,id:"moyen",t:"Comment préférez-vous payer ?",s:"Plusieurs réponses possibles.",type:"many",other:"Autre…",o:["Mvola","Orange Money","Airtel Money","Carte bancaire","Virement"]},
  {ch:6,id:"coach_interet",t:"Un coaching individuel, ça vous intéresse ?",type:"one",o:["Oui, régulièrement","Oui, avant un événement précis","Peut-être plus tard","Non, pas pour moi"]},
@@ -417,7 +421,7 @@ function render(){
   if(i>=total){thanks(c);return}
   var q=Q[i];
   if(q.type=="price"){
-    c.innerHTML='<div class="tag">'+esc(CH[q.ch][0])+'</div><h2>'+esc(q.t)+'</h2><div class="price"><div class="amt"><span id="am">0</span><small>Ar / mois</small></div><div class="eur">soit environ '+(q.p/5000).toFixed(0)+' €</div></div><div class="rate">'+["Trop bas","Bonne affaire","Cher mais possible","Trop cher"].map(function(o,k){return '<button class="opt" style="--n:'+k+'" data-v="'+o+'">'+({"Trop bas":"Trop bas, je douterais","Bonne affaire":"Une bonne affaire","Cher mais possible":"Cher, mais possible","Trop cher":"Trop cher pour moi"})[o]+'</button>'}).join("")+'</div><div class="nav">'+(i>0?'<button class="btn ghost" id="bk">← Retour</button>':'')+'</div>';
+    c.innerHTML='<div class="tag">'+esc(CH[q.ch][0])+'</div><h2>'+esc(q.t)+'</h2><div class="price"><div class="amt"><span id="am">0</span><small>Ar / mois</small></div><div class="eur">soit environ '+(q.p/5000).toFixed(0)+' €</div></div><div class="rate">'+["Trop bas, je doute","Bonne affaire","Raisonnable, je paierais","Raisonnable, mais trop cher pour moi","Trop cher"].map(function(o,k){return '<button class="opt" style="--n:'+k+'" data-v="'+o+'">'+o+'</button>'}).join("")+'</div><div class="nav">'+(i>0?'<button class="btn ghost" id="bk">← Retour</button>':'')+'</div>';
     stage.replaceChildren(c);countUp($("#am"),q.p);restore(q);wire(q);return;
   }
   var h='<div class="tag">'+esc(CH[q.ch][0])+'</div><h2>'+esc(q.t)+'</h2><p class="sub" style="'+(q.s?'':'margin:0 0 14px')+'">'+(q.s?esc(q.s):'')+'</p>';
