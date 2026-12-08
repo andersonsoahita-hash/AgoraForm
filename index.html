@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agora by Stephen · Votre avis</title>
-<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 4 minutes.">
+<meta name="description" content="Découvrez Agora, l'art oratoire à portée de main, et donnez votre avis en 5 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agora by Stephen">
 <meta property="og:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (4 min).">
-<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=6">
+<meta property="og:description" content="Parler en public avec impact. Donnez votre avis sur l'app avant son lancement (5 min).">
+<meta property="og:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://andersonsoahita-hash.github.io/AgoraForm/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agora by Stephen · Maîtrisez l'art oratoire">
-<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=6">
+<meta name="twitter:image" content="https://andersonsoahita-hash.github.io/AgoraForm/og.jpg?v=7">
 <meta name="theme-color" content="#0B0807">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -260,7 +260,7 @@ function progress(){
     var done=idx.filter(function(k){return k<i}).length;
     bars[ci].style.width=(i>=total?100:done/idx.length*100)+"%";
   });
-  $("#count").textContent=(i>=0&&i<total)?(i+1)+" / "+total:"";
+  $("#count").textContent="";
 }
 function words(t){return t.split(" ").map(function(w,k){return "<span style='animation-delay:"+(k*90+100)+"ms'>"+esc(w)+"</span>"}).join("")}
 var GEO=(function(){
@@ -421,7 +421,7 @@ function render(){
   progress();
   var c=document.createElement("div");c.className="card"+(back?" back":"");
   if(i<0){
-    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 4 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
+    c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 5 minutes de votre temps, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
     stage.replaceChildren(c);vidFS($("#vd"));$("#go").onclick=next;return;
   }
   if(i>=total){thanks(c);return}
