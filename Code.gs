@@ -69,8 +69,37 @@ function doGet(e) {
   if (!e || !e.parameter || e.parameter.k !== CLE) {
     return ContentService.createTextOutput('Agora questionnaire : actif');
   }
-  return HtmlService.createHtmlOutput(page_()).setTitle('Agora – Suivi')
+  var base = ScriptApp.getService().getUrl() + '?k=' + encodeURIComponent(CLE);
+  var st = '<style>body{margin:0;background:#0B0E14;color:#F1F4F9;font:16px/1.6 system-ui,sans-serif;padding:24px}.c{max-width:560px;margin:60px auto;background:#141a26;border:1px solid #232a38;border-radius:16px;padding:24px}a.b{display:inline-block;margin:8px 8px 0 0;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700}</style>';
+  var out;
+  if (e.parameter.reset === 'OUI') {
+    var res = reset_();
+    out = st + '<div class="c"><h2>Questionnaire réinitialisé</h2><p>' + res + '</p><a class="b" style="background:#4F8EF7;color:#fff" target="_top" href="' + base + '">Retour au suivi</a></div>';
+  } else if (e.parameter.confirm === '1') {
+    out = st + '<div class="c"><h2>Tout effacer ?</h2><p>Toutes les réponses et tous les démarrages seront remis à zéro. Une copie des réponses est gardée dans un onglet « Sauvegarde » du Google Sheet, au cas où.</p>' +
+      '<a class="b" style="background:#E5566D;color:#fff" target="_top" href="' + base + '&reset=OUI">Oui, tout remettre à zéro</a><a class="b" style="background:#232a38;color:#fff" target="_top" href="' + base + '">Annuler</a></div>';
+  } else {
+    out = page_();
+  }
+  return HtmlService.createHtmlOutput(out).setTitle('Agora – Suivi')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function reset_() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = ss_(), sh = rep_(), msg = '';
+    if (sh.getLastRow() > 1) {
+      var bk = sh.copyTo(ss);
+      bk.setName('Sauvegarde ' + fmt_(new Date(), 'dd-MM HH:mm'));
+      msg = 'Copie gardée dans l\'onglet « ' + bk.getName() + ' ». ';
+    }
+    sh.clear();
+    var st = start_();
+    st.clear(); st.appendRow(['date', 'sid']);
+    return msg + 'Les compteurs repartent de zéro.';
+  } finally { lock.release(); }
 }
 
 function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -139,7 +168,7 @@ function page_() {
   h += '<div class="k">' + kpi(demarres, 'ont ouvert le questionnaire', COUL[0]) + kpi(n, 'ont validé le début (nom + accord)', COUL[4]) + kpi(termines, 'ont terminé', COUL[5]) +
     kpi(demarres ? taux + ' %' : '–', 'taux de complétion', COUL[2]) + kpi(Math.max(demarres - termines, 0), 'abandons', COUL[3]) +
     kpi(auj, 'aujourd\'hui', COUL[1]) + kpi(avecWa, 'WhatsApp laissés', COUL[6]) + kpi(avecMail, 'e-mails laissés', COUL[9]) + '</div>';
-  h += '<p><a href="' + ss.getUrl() + '" target="_blank">Ouvrir le Google Sheet complet ↗</a></p>';
+  h += '<p><a href="' + ss.getUrl() + '" target="_blank">Ouvrir le Google Sheet complet ↗</a> &nbsp;·&nbsp; <a target="_top" style="color:#E5566D" href="' + ScriptApp.getService().getUrl() + '?k=' + encodeURIComponent(CLE) + '&confirm=1">⟲ Réinitialiser les données</a></p>';
 
   // jusqu'où vont les gens
   h += '<h2 style="color:' + COUL[3] + '">Jusqu\'où vont les gens</h2><div class="q"><p class="sub" style="margin-top:0">Nombre de personnes arrivées à chaque question (couleur = partie du questionnaire). Une chute brutale montre la question qui fait fuir.</p>';
