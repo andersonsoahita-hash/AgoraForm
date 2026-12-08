@@ -375,12 +375,27 @@ function wireGeo(){
   var prev=A.ville||"";if(prev){var m=prev.split(", ");if(m[0]!=="(ville non précisée)")gv.value=m[0]}
   gq.value=A.quartier||"";
 }
+
+/* ---- vidéo : plein écran + paysage au lancement (téléphone) ---- */
+function vidFS(v){
+  if(!v||v._fs)return;v._fs=1;
+  v.addEventListener("play",function(){
+    if(!window.matchMedia("(pointer:coarse)").matches)return;
+    var done=function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}};
+    try{
+      if(v.requestFullscreen){v.requestFullscreen().then(done).catch(function(){})}
+      else if(v.webkitRequestFullscreen){v.webkitRequestFullscreen();done()}
+      else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}
+    }catch(e){}
+  });
+  document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}});
+}
 function render(){
   progress();
   var c=document.createElement("div");c.className="card"+(back?" back":"");
   if(i<0){
     c.innerHTML='<div class="hero"><div><div class="tag">Bientôt disponible · Avant-première</div><h1 class="words">'+words("Découvrez Agora, l'art oratoire à portée de main.")+'</h1></div><div class="vid"><video id="vd" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div><p class="sub" style="margin:0">Agora est une plateforme et une application pour apprendre à parler en public, bientôt disponible. Regardez la présentation (1 min 30), puis donnez votre avis en quelques touches : 3 minutes, presque tout se fait d\'un clic.</p><div class="nav" style="margin:0"><button class="btn" id="go">Donner mon avis</button><span class="key">Entrée ↵</span></div></div>';
-    stage.replaceChildren(c);$("#go").onclick=next;return;
+    stage.replaceChildren(c);vidFS($("#vd"));$("#go").onclick=next;return;
   }
   if(i>=total){thanks(c);return}
   var q=Q[i];
@@ -477,7 +492,7 @@ function thanks(c){
   progress();$("#count").textContent="";
   c.className="card thanks";
   c.innerHTML='<svg class="check" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><path d="M36 62l16 16 32-36"/></svg><h1>'+"Merci !".split("").map(function(l,k){return "<span style='animation-delay:"+(600+k*110)+"ms'>"+(l==" "?"&nbsp;":l)+"</span>"}).join("")+'</h1><p class="sub">Vos réponses sont envoyées. Chaque avis décide de ce qu\'Agora devient. Si vous avez demandé à tester, je vous contacte très bientôt.</p><div class="endvid"><div class="tag">Revoir la présentation</div><div class="vid"><video id="vd2" src="agora-presentation.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div></div><div class="nav"><button class="btn" id="share">Partager Agora à un ami</button><button class="btn ghost" id="again">Remplir pour quelqu\'un d\'autre</button></div>';
-  stage.replaceChildren(c);confetti();
+  stage.replaceChildren(c);vidFS($("#vd2"));confetti();
   $("#again").onclick=function(){A={};i=-1;render()};
   $("#share").onclick=function(){var d={title:"Agora by Stephen",text:"Donne ton avis sur Agora, la plateforme pour apprendre à parler en public.",url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){$("#share").textContent="Lien copié ✓"}).catch(function(){})}};
 }
