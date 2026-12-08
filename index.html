@@ -376,19 +376,40 @@ function wireGeo(){
   gq.value=A.quartier||"";
 }
 
-/* ---- vidéo : plein écran + paysage au lancement (téléphone) ---- */
+/* ---- vidéo : au lancement sur téléphone, plein écran à l'horizontale (même si la rotation auto est bloquée) ---- */
+var VROT=null,VBTN=null;
+function vLayout(){
+  var v=VROT;if(!v)return;var W=window.innerWidth,H=window.innerHeight,st=v.style;
+  st.position="fixed";st.zIndex="9999";st.background="#000";st.margin="0";st.borderRadius="0";st.maxWidth="none";st.objectFit="contain";st.top="0";st.left="0";
+  if(H>W){st.width=H+"px";st.height=W+"px";st.transformOrigin="top left";st.transform="translateX("+W+"px) rotate(90deg)"}
+  else{st.width=W+"px";st.height=H+"px";st.transform="none"}
+}
+var VSAVE=[];
+function vFree(v,on){
+  if(on){VSAVE=[];for(var e=v.parentElement;e&&e!==document.body;e=e.parentElement){VSAVE.push([e,e.getAttribute("style")]);e.style.setProperty("transform","none","important");e.style.setProperty("filter","none","important");e.style.setProperty("backdrop-filter","none","important");e.style.setProperty("animation","none","important");e.style.setProperty("opacity","1","important");e.style.setProperty("contain","none","important");e.style.setProperty("perspective","none","important");e.style.setProperty("overflow","visible","important");e.style.setProperty("will-change","auto","important")}}
+  else{VSAVE.forEach(function(x){if(x[1]===null)x[0].removeAttribute("style");else x[0].setAttribute("style",x[1])});VSAVE=[]}
+}
+function vClose(){
+  var v=VROT;if(!v)return;VROT=null;
+  v.pause();v.removeAttribute("style");vFree(v,false);
+  if(VBTN){VBTN.remove();VBTN=null}
+  document.body.style.overflow="";window.removeEventListener("resize",vLayout);
+}
+function vOpen(v){
+  if(VROT)return;VROT=v;vFree(v,true);document.body.style.overflow="hidden";
+  VBTN=document.createElement("button");VBTN.textContent="✕ Fermer";
+  VBTN.style.cssText="position:fixed;z-index:10000;top:max(12px,env(safe-area-inset-top));right:12px;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:10px 16px;font:600 15px 'DM Sans',sans-serif";
+  VBTN.onclick=vClose;document.body.appendChild(VBTN);
+  vLayout();window.addEventListener("resize",vLayout);
+}
 function vidFS(v){
   if(!v||v._fs)return;v._fs=1;
   v.addEventListener("play",function(){
-    if(!window.matchMedia("(pointer:coarse)").matches)return;
-    var done=function(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){})}catch(e){}};
-    try{
-      if(v.requestFullscreen){v.requestFullscreen().then(done).catch(function(){})}
-      else if(v.webkitRequestFullscreen){v.webkitRequestFullscreen();done()}
-      else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}
-    }catch(e){}
+    if(!window.matchMedia("(pointer:coarse)").matches||VROT)return;
+    if(window.innerHeight>window.innerWidth){vOpen(v);return}   /* téléphone tenu droit : on tourne la vidéo nous-mêmes */
+    try{if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}
   });
-  document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}});
+  v.addEventListener("ended",vClose);
 }
 function render(){
   progress();
