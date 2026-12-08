@@ -158,6 +158,8 @@ body{background:#0B0807}
 .geo input,.geo select{font-size:16px}
 .geo select{width:100%;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;font-size:16px;padding:15px 16px;outline:none}
 .geo select option{background:#14100f;color:#F4F1EE}
+.cb{position:relative;display:block}.dd{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;max-height:min(260px,40vh);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#1a1311;border:1px solid rgba(232,195,90,.35);border-radius:14px;z-index:30;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.dd.on{display:block}.dd div{padding:13px 16px;font-size:16px;color:var(--txt);border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer}.dd div:last-child{border:0}.dd div:active,.dd div:hover{background:rgba(232,195,90,.14)}
 </style>
 </head>
 <body>
@@ -332,17 +334,29 @@ var GEO=(function(){
     return {mg:{c:CITY_MG,q:MG},fr:{c:CITY_FR,q:FR},oth:OTH,ctry:CTRY,qFor:qFor};
   })();
 function wireGeo(){
-  var gp=$("#gp"),gv=$("#gv"),gq=$("#gq"),dv=$("#dl-gv"),dq=$("#dl-gq");
-  function o(a){return a.map(function(x){return '<option value="'+x.replace(/"/g,"&quot;")+'">'}).join("")}
+  var gp=$("#gp"),gv=$("#gv"),gq=$("#gq");
   var list=GEO.ctry.filter(function(c){return c!=="Madagascar"}).concat(["Madagascar"]).sort(function(a,b){return a.localeCompare(b,"fr")});
   gp.innerHTML='<option value="">Choisir…</option>'+list.map(function(c){return "<option>"+c+"</option>"}).join("");
   gp.value=A.pays||"Madagascar";
-  function cities(){var p=gp.value;dv.innerHTML=o((p==="Madagascar"?GEO.mg.c:p==="France"?GEO.fr.c:(GEO.oth[p]||[])).slice().sort(function(a,b){return a.localeCompare(b,"fr",{sensitivity:"base"})}))}
-  function quarts(){var src=GEO.qFor(gp.value),v=gv.value.trim().toLowerCase().replace(/\s*\(.*$/,""),k=Object.keys(src).filter(function(x){return x.toLowerCase().replace(/\s*\(.*$/,"")===v||(v.length>2&&x.toLowerCase().indexOf(v)===0)})[0];dq.innerHTML=k?o(src[k]):""}
-  gp.onchange=function(){gv.value="";gq.value="";cities();quarts()};
-  gv.oninput=quarts;
+  var N=function(x){return String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};
+  function cities(){var p=gp.value;return (p==="Madagascar"?GEO.mg.c:p==="France"?GEO.fr.c:(GEO.oth[p]||[])).slice().sort(function(a,b){return a.localeCompare(b,"fr",{sensitivity:"base"})})}
+  function quarts(){var src=GEO.qFor(gp.value),v=N(gv.value.trim()).replace(/\s*\(.*$/,""),k=Object.keys(src).filter(function(x){var y=N(x).replace(/\s*\(.*$/,"");return y===v||(v.length>2&&y.indexOf(v)===0)})[0];return k?src[k]:[]}
+  function combo(inp,items,onPick){
+    var dd=document.createElement("div");dd.className="dd";inp.parentNode.appendChild(dd);
+    function show(){var q=N(inp.value.trim()),all=items(),r=q?all.filter(function(x){return N(x).indexOf(q)>-1}).sort(function(a,b){return (N(a).indexOf(q)===0?0:1)-(N(b).indexOf(q)===0?0:1)}):all;
+      if(!r.length){dd.className="dd";return}
+      dd.innerHTML=r.map(function(x){return '<div data-v="'+x.replace(/"/g,"&quot;")+'">'+esc(x)+'</div>'}).join("");dd.className="dd on";dd.scrollTop=0}
+    function hide(){dd.className="dd"}
+    inp.addEventListener("focus",show);inp.addEventListener("input",show);
+    inp.addEventListener("blur",function(){setTimeout(hide,220)});
+    dd.addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(!t)return;inp.value=t.getAttribute("data-v");hide();if(onPick)onPick()});
+    return hide;
+  }
+  var hq;combo(gv,cities,function(){gq.value="";setTimeout(function(){gq.focus({preventScroll:false})},60)});
+  hq=combo(gq,quarts);
+  gp.onchange=function(){gv.value="";gq.value=""};
   var prev=A.ville||"";if(prev){var m=prev.split(", ");if(m[0]!=="(ville non précisée)")gv.value=m[0]}
-  gq.value=A.quartier||"";cities();quarts();
+  gq.value=A.quartier||"";
 }
 function render(){
   progress();
@@ -364,7 +378,7 @@ function render(){
     h+='<div class="opts'+(all.length<=4&&q.o.some(function(o){return o.length>28})?' one-col':'')+'">'+all.map(function(o,k){return '<button class="opt" style="--n:'+k+'" data-v="'+esc(o)+'"'+(q.other&&o==q.other?' data-other="1"':'')+'><span class="k">'+(k<9?k+1:"·")+'</span>'+esc(o)+'</button>'}).join("")+(q.other?'<div class="oth" id="oth"><input type="text" id="othin" placeholder="Précisez en quelques mots" autocomplete="off"></div>':'')+'</div>';
   } else if(q.type=="scale"){
     h+='<div class="scale">'+[1,2,3,4,5].map(function(n,k){return '<button class="opt" style="--n:'+k+'" data-v="'+n+'">'+n+'</button>'}).join("")+'</div><div class="lab"><span>'+esc(q.l[0])+'</span><span>'+esc(q.l[1])+'</span></div>';
-  } else if(q.type=="geo"){h+='<div class="geo"><label>Pays<select id="gp"></select></label><label>Ville<input type="text" id="gv" list="dl-gv" autocomplete="off" autocapitalize="words" placeholder="Commencez à écrire votre ville"><datalist id="dl-gv"></datalist></label><label>Quartier ou commune (facultatif)<input type="text" id="gq" list="dl-gq" autocomplete="off" autocapitalize="words" placeholder="Ex. : Paris 15e, Torcy, Ferrières-en-Brie"><datalist id="dl-gq"></datalist></label></div>';
+  } else if(q.type=="geo"){h+='<div class="geo"><label>Pays<select id="gp"></select></label><label>Ville<span class="cb"><input type="text" id="gv" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez votre ville"></span></label><label>Quartier ou commune (facultatif)<span class="cb"><input type="text" id="gq" autocomplete="off" autocapitalize="words" placeholder="Touchez pour choisir ou écrivez"></span></label></div>';
   } else if(q.type=="text"){h+='<input type="text" id="in" placeholder="'+esc(q.ph||"")+'" autocomplete="off">';
   } else if(q.type=="consent"){h+='<div class="opts one-col"><button class="opt" id="cons" style="--n:0"><span class="k"></span>J\'accepte que mes réponses servent à améliorer Agora</button></div>';}
   var needBtn=many||q.type=="geo"||q.type=="text"||q.type=="consent"||q.other;
