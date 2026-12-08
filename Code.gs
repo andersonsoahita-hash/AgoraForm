@@ -62,7 +62,7 @@ function doPost(e) {
       sh.appendRow(head.map(function (k) { return d[k] === undefined ? '' : d[k]; }));
     }
     return ContentService.createTextOutput('ok');
-  } finally { lock.release(); }
+  } finally { lock.releaseLock(); }
 }
 
 function doGet(e) {
@@ -99,7 +99,7 @@ function reset_() {
     var st = start_();
     st.clear(); st.appendRow(['date', 'sid']);
     return msg + 'Les compteurs repartent de zéro.';
-  } finally { lock.release(); }
+  } finally { lock.releaseLock(); }
 }
 
 function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
